@@ -87,7 +87,8 @@ TrustmatrixAI/
 │   ├── UPLOAD_WORKFLOW.md
 │   ├── OCR_WORKFLOW.md
 │   ├── DOCUMENT_FORENSICS.md
-│   └── AI_TEXT_DETECTION.md
+│   ├── AI_TEXT_DETECTION.md
+│   └── KNOWLEDGE_BASE.md
 ├── .env                        # Local backend + frontend env (gitignored; Vite reads VITE_* from here)
 ├── .env.example
 ├── .gitignore
@@ -133,7 +134,7 @@ Phase 6 dependencies are included in the same requirements file. Tesseract and i
    HANDWRITING_OCR_ENABLED=false
    VITE_API_BASE_URL=http://127.0.0.1:8000
    ```
-3. On startup, the backend connects to `trustmatrix` and idempotently initializes these nine collections and their indexes: `scans`, `scan_files`, `page_analyses`, `ocr_results`, `evidence`, `detection_results`, `qr_analyses`, `barcode_analyses`, and `reports`.
+3. On startup, the backend connects to `trustmatrix` and idempotently initializes these eleven collections and their indexes: `scans`, `scan_files`, `page_analyses`, `ocr_results`, `evidence`, `detection_results`, `qr_analyses`, `barcode_analyses`, `reports`, `knowledge_sources`, and `knowledge_chunks`.
 
 Phase 6 stores run summaries in `detection_results`, findings in `evidence`, and PDF page/DOCX structural summaries in `page_analyses`, linked by `scan_id` and `run_id`. The source file stays in local storage; `scan_files` keeps its metadata and intake hash. Re-running forensics preserves earlier runs. Keep `MONGODB_DB_NAME=trustmatrix`; application configuration rejects the protected `mentora` database.
 
@@ -273,6 +274,7 @@ When the backend server is running:
 - **Bangla & English OCR Guide:** [docs/OCR_WORKFLOW.md](docs/OCR_WORKFLOW.md)
 - **PDF & DOCX Forensics Guide:** [docs/DOCUMENT_FORENSICS.md](docs/DOCUMENT_FORENSICS.md)
 - **Bangla & English AI Text Detection Guide (বাংলা ব্যাখ্যা):** [docs/AI_TEXT_DETECTION.md](docs/AI_TEXT_DETECTION.md)
+- **Knowledge Base & Lexical Retrieval Guide (Phase 9):** [docs/KNOWLEDGE_BASE.md](docs/KNOWLEDGE_BASE.md)
 
 ### Phase 7 AI Text Detection Endpoints (`/api/v1`)
 

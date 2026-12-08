@@ -539,3 +539,29 @@ export function getImageForensicArtifactUrl(scanId, artifactName, runId = null) 
   )}/image-forensics/artifacts/${encodeURIComponent(artifactName)}`;
   return runId ? `${base}?run_id=${encodeURIComponent(runId)}` : base;
 }
+
+/**
+ * Fetch Phase 9 knowledge-base capabilities and corpus size from GET /api/v1/knowledge/health.
+ */
+export async function getKnowledgeHealth() {
+  return apiRequest("/api/v1/knowledge/health");
+}
+
+/**
+ * Run a bilingual (Bangla/English) lexical BM25 knowledge search via POST /api/v1/knowledge/search.
+ */
+export async function searchKnowledge({ query, topK = 5, language = null } = {}) {
+  const trimmed = (query || "").trim();
+  if (!trimmed) {
+    throw new Error("Enter a Bangla or English search query.");
+  }
+  const body = { query: trimmed, top_k: topK };
+  if (language) {
+    body.language = language;
+  }
+  return apiRequest("/api/v1/knowledge/search", {
+    method: "POST",
+    body,
+    timeoutMs: 20000,
+  });
+}

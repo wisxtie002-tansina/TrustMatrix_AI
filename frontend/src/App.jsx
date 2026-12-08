@@ -4,6 +4,7 @@ import BarcodeScannerPage from "./pages/BarcodeScannerPage.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
 import DocumentAnalysisPage from "./pages/DocumentAnalysisPage.jsx";
 import ImageForensicsPage from "./pages/ImageForensicsPage.jsx";
+import KnowledgeSearchPage from "./pages/KnowledgeSearchPage.jsx";
 import NewAnalysisPage from "./pages/NewAnalysisPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import QrScannerPage from "./pages/QrScannerPage.jsx";
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="/analysis/image" element={<ImageForensicsPage />} />
           <Route path="/tools/qr" element={<QrScannerPage />} />
           <Route path="/tools/barcode" element={<BarcodeScannerPage />} />
+          <Route path="/knowledge" element={<KnowledgeSearchPage />} />
           <Route path="/history" element={<ScanHistoryPage />} />
           <Route path="/history/:scanId" element={<ScanDetailPage />} />
           <Route path="/settings" element={<SettingsPage />} />

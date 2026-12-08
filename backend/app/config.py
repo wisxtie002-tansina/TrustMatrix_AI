@@ -13,6 +13,7 @@ DEFAULT_TESSDATA_DIR = PROJECT_ROOT / "backend" / "models" / "tessdata"
 DEFAULT_HANDWRITING_DIR = PROJECT_ROOT / "backend" / "models" / "orus_ocr"
 DEFAULT_TEXT_DETECTION_MODEL_DIR = PROJECT_ROOT / "backend" / "models" / "text_detection"
 DEFAULT_TEXT_DETECTION_DATA_DIR = PROJECT_ROOT / "backend" / "data" / "text_detection"
+DEFAULT_KNOWLEDGE_SOURCE_DIR = PROJECT_ROOT / "backend" / "data" / "knowledge" / "sources"
 
 
 class Settings(BaseSettings):
@@ -52,6 +53,13 @@ class Settings(BaseSettings):
     text_detection_min_paragraph_words: int = 20
     text_detection_min_sentence_words: int = 12
 
+    # Phase 9 Knowledge Base & RAG foundation (lexical retrieval; ingestion via CLI only)
+    knowledge_source_dir: Path = DEFAULT_KNOWLEDGE_SOURCE_DIR
+    knowledge_chunk_size_chars: int = 1200
+    knowledge_chunk_overlap_chars: int = 200
+    knowledge_max_source_size_mb: int = 20
+    knowledge_search_max_top_k: int = 20
+
     model_config = SettingsConfigDict(
         env_file=str(ENV_FILE_PATH),
         env_file_encoding="utf-8",
@@ -62,6 +70,11 @@ class Settings(BaseSettings):
     def max_upload_size_bytes(self) -> int:
         """Return maximum allowed upload size in bytes."""
         return self.max_upload_size_mb * 1024 * 1024
+
+    @property
+    def knowledge_max_source_size_bytes(self) -> int:
+        """Return maximum allowed knowledge source size in bytes."""
+        return self.knowledge_max_source_size_mb * 1024 * 1024
 
     @property
     def resolved_tessdata_dir(self) -> Path:
@@ -110,6 +123,41 @@ class Settings(BaseSettings):
         """Keep rendering DPI within safe memory bounds."""
         if value < 72 or value > 400:
             raise ValueError("PDF_OCR_DPI must be between 72 and 400.")
+        return value
+
+    @field_validator("knowledge_chunk_size_chars")
+    @classmethod
+    def validate_knowledge_chunk_size(cls, value: int) -> int:
+        """Keep knowledge chunks large enough for context and small enough for precise citations."""
+        if value < 200 or value > 8000:
+            raise ValueError("KNOWLEDGE_CHUNK_SIZE_CHARS must be between 200 and 8000.")
+        return value
+
+    @field_validator("knowledge_chunk_overlap_chars")
+    @classmethod
+    def validate_knowledge_chunk_overlap(cls, value: int, info) -> int:
+        """Overlap must be non-negative and strictly smaller than half the chunk size."""
+        chunk_size = info.data.get("knowledge_chunk_size_chars", 1200)
+        if value < 0 or value * 2 >= chunk_size:
+            raise ValueError(
+                "KNOWLEDGE_CHUNK_OVERLAP_CHARS must be >= 0 and less than half of KNOWLEDGE_CHUNK_SIZE_CHARS."
+            )
+        return value
+
+    @field_validator("knowledge_max_source_size_mb")
+    @classmethod
+    def validate_knowledge_max_source_size(cls, value: int) -> int:
+        """Bound knowledge source file size to protect parsing memory."""
+        if value < 1 or value > 100:
+            raise ValueError("KNOWLEDGE_MAX_SOURCE_SIZE_MB must be between 1 and 100.")
+        return value
+
+    @field_validator("knowledge_search_max_top_k")
+    @classmethod
+    def validate_knowledge_search_max_top_k(cls, value: int) -> int:
+        """Bound the maximum number of retrieved chunks per search."""
+        if value < 1 or value > 100:
+            raise ValueError("KNOWLEDGE_SEARCH_MAX_TOP_K must be between 1 and 100.")
         return value
 
     @field_validator("pdf_max_pages")

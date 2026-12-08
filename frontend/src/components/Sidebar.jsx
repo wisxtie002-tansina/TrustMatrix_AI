@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { NavLink } from "react-router-dom";
 import {
   AlignLeft,
+  BookOpen,
   FileText,
   History,
   LayoutDashboard,
@@ -30,6 +31,12 @@ export const NAVIGATION_ITEMS = [
       { label: "Image Forensics", path: "/analysis/image", icon: ScanEye },
       { label: "QR Scanner", path: "/tools/qr", icon: QrCode },
       { label: "Barcode Scanner", path: "/tools/barcode", icon: ScanBarcode },
+    ],
+  },
+  {
+    section: "Intelligence",
+    items: [
+      { label: "Knowledge Base", path: "/knowledge", icon: BookOpen },
     ],
   },
   {

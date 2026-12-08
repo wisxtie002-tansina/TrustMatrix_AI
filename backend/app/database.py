@@ -21,6 +21,8 @@ REQUIRED_COLLECTIONS: tuple[str, ...] = (
     "qr_analyses",
     "barcode_analyses",
     "reports",
+    "knowledge_sources",
+    "knowledge_chunks",
 )
 
 _client: MongoClient | None = None
@@ -115,6 +117,28 @@ def initialize_collections_and_indexes(db: Database) -> None:
     db["reports"].create_index([("scan_id", ASCENDING)], name="idx_reports_scan_id")
     db["reports"].create_index(
         [("report_id", ASCENDING)], unique=True, name="idx_reports_report_id_unique"
+    )
+
+    # Phase 9 knowledge base (trusted reference documents; never user scan uploads)
+    db["knowledge_sources"].create_index(
+        [("source_id", ASCENDING)], unique=True, name="idx_knowledge_sources_source_id_unique"
+    )
+    db["knowledge_sources"].create_index(
+        [("sha256", ASCENDING)], name="idx_knowledge_sources_sha256"
+    )
+    db["knowledge_sources"].create_index(
+        [("status", ASCENDING)], name="idx_knowledge_sources_status"
+    )
+    db["knowledge_chunks"].create_index(
+        [("chunk_id", ASCENDING)], unique=True, name="idx_knowledge_chunks_chunk_id_unique"
+    )
+    db["knowledge_chunks"].create_index(
+        [("source_id", ASCENDING), ("ingestion_id", ASCENDING), ("chunk_index", ASCENDING)],
+        unique=True,
+        name="idx_knowledge_chunks_source_ingestion_order_unique",
+    )
+    db["knowledge_chunks"].create_index(
+        [("ingestion_id", ASCENDING)], name="idx_knowledge_chunks_ingestion_id"
     )
 
 
