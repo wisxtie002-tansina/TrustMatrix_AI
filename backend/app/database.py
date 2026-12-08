@@ -118,6 +118,17 @@ def initialize_collections_and_indexes(db: Database) -> None:
     db["reports"].create_index(
         [("report_id", ASCENDING)], unique=True, name="idx_reports_report_id_unique"
     )
+    # Phase 10 unified intelligence reports: history lookup and duplicate-input prevention
+    db["reports"].create_index(
+        [("scan_id", ASCENDING), ("generated_at", DESCENDING)],
+        name="idx_reports_scan_generated_desc",
+    )
+    db["reports"].create_index(
+        [("scan_id", ASCENDING), ("input_fingerprint", ASCENDING)],
+        unique=True,
+        partialFilterExpression={"report_type": "unified_intelligence"},
+        name="idx_reports_scan_fingerprint_unique",
+    )
 
     # Phase 9 knowledge base (trusted reference documents; never user scan uploads)
     db["knowledge_sources"].create_index(

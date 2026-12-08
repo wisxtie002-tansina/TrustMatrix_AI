@@ -565,3 +565,42 @@ export async function searchKnowledge({ query, topK = 5, language = null } = {})
     timeoutMs: 20000,
   });
 }
+
+/**
+ * Phase 10: latest stored unified intelligence report (or null), report history and module readiness.
+ */
+export async function getIntelligenceReport(scanId) {
+  if (!scanId) {
+    throw new Error("A valid scan ID is required.");
+  }
+  return apiRequest(
+    `/api/v1/scans/${encodeURIComponent(scanId)}/intelligence-report`
+  );
+}
+
+/**
+ * Phase 10: generate (or reuse an identical) unified intelligence report from stored Phase 6–9 results.
+ */
+export async function generateIntelligenceReport(scanId) {
+  if (!scanId) {
+    throw new Error("A valid scan ID is required to generate an intelligence report.");
+  }
+  return apiRequest(
+    `/api/v1/scans/${encodeURIComponent(scanId)}/intelligence-report`,
+    { method: "POST", timeoutMs: 60000 }
+  );
+}
+
+/**
+ * Phase 10: retrieve one historical intelligence report by report ID.
+ */
+export async function getIntelligenceReportById(scanId, reportId) {
+  if (!scanId || !reportId) {
+    throw new Error("Valid scan ID and report ID are required.");
+  }
+  return apiRequest(
+    `/api/v1/scans/${encodeURIComponent(scanId)}/intelligence-reports/${encodeURIComponent(
+      reportId
+    )}`
+  );
+}

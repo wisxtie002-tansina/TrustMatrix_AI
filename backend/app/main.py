@@ -16,6 +16,7 @@ from app.routes.dashboard import router as dashboard_router
 from app.routes.forensics import router as forensics_router
 from app.routes.health import router as health_router
 from app.routes.image_forensics import router as image_forensics_router
+from app.routes.intelligence import router as intelligence_router
 from app.routes.knowledge import router as knowledge_router
 from app.routes.ocr import router as ocr_router
 from app.routes.scans import router as scans_router
@@ -127,3 +128,4 @@ app.include_router(forensics_router)
 app.include_router(image_forensics_router)
 app.include_router(knowledge_router)
 app.include_router(text_detection_router)
+app.include_router(intelligence_router)

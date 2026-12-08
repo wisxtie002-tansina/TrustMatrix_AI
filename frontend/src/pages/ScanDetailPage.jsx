@@ -5,6 +5,7 @@ import EmptyState from "../components/EmptyState.jsx";
 import ErrorMessage from "../components/ErrorMessage.jsx";
 import ForensicsSummary from "../components/ForensicsSummary.jsx";
 import ImageForensicsSummary from "../components/ImageForensicsSummary.jsx";
+import IntelligenceReportPanel from "../components/IntelligenceReportPanel.jsx";
 import LoadingState from "../components/LoadingState.jsx";
 import OCRViewer from "../components/OCRViewer.jsx";
 import PageHeader from "../components/PageHeader.jsx";
@@ -322,6 +323,13 @@ export default function ScanDetailPage() {
                 key={`text-det-${scan.scan_id}`}
                 scanId={scan.scan_id}
                 inputType={scan.input_type}
+              />
+            )}
+
+            {["text", "document", "image"].includes(scan.input_type) && (
+              <IntelligenceReportPanel
+                key={`intelligence-${scan.scan_id}`}
+                scanId={scan.scan_id}
               />
             )}
           </>

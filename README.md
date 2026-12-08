@@ -88,7 +88,8 @@ TrustmatrixAI/
 │   ├── OCR_WORKFLOW.md
 │   ├── DOCUMENT_FORENSICS.md
 │   ├── AI_TEXT_DETECTION.md
-│   └── KNOWLEDGE_BASE.md
+│   ├── KNOWLEDGE_BASE.md
+│   └── INTELLIGENCE_REPORT.md
 ├── .env                        # Local backend + frontend env (gitignored; Vite reads VITE_* from here)
 ├── .env.example
 ├── .gitignore
@@ -275,6 +276,7 @@ When the backend server is running:
 - **PDF & DOCX Forensics Guide:** [docs/DOCUMENT_FORENSICS.md](docs/DOCUMENT_FORENSICS.md)
 - **Bangla & English AI Text Detection Guide (বাংলা ব্যাখ্যা):** [docs/AI_TEXT_DETECTION.md](docs/AI_TEXT_DETECTION.md)
 - **Knowledge Base & Lexical Retrieval Guide (Phase 9):** [docs/KNOWLEDGE_BASE.md](docs/KNOWLEDGE_BASE.md)
+- **Unified Intelligence Report Guide (Phase 10):** [docs/INTELLIGENCE_REPORT.md](docs/INTELLIGENCE_REPORT.md)
 
 ### Phase 7 AI Text Detection Endpoints (`/api/v1`)
 
