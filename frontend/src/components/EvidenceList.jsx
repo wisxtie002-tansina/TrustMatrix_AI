@@ -19,7 +19,11 @@ const CATEGORY_LABELS = {
   ocr_comparison: "OCR Comparison",
 };
 
-export default function EvidenceList({ evidence = [] }) {
+export default function EvidenceList({
+  evidence = [],
+  categoryLabels = CATEGORY_LABELS,
+  emptyMessage = "No technical anomalies or observations were triggered for this document.",
+}) {
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [severityFilter, setSeverityFilter] = useState("all");
 
@@ -53,7 +57,7 @@ export default function EvidenceList({ evidence = [] }) {
               onChange={(e) => setCategoryFilter(e.target.value)}
               className="rounded-lg border border-tm-border bg-tm-sidebar px-2.5 py-1 text-xs text-tm-text focus:outline-none focus-visible:ring-2 focus-visible:ring-tm-purple"
             >
-              {Object.entries(CATEGORY_LABELS).map(([key, label]) => (
+              {Object.entries(categoryLabels).map(([key, label]) => (
                 <option key={key} value={key}>
                   {label}
                 </option>
@@ -86,7 +90,7 @@ export default function EvidenceList({ evidence = [] }) {
           />
           <p className="font-medium text-tm-text">
             {evidence.length === 0
-              ? "No technical anomalies or observations were triggered for this document."
+              ? emptyMessage
               : "No evidence items match the active category/severity filter."}
           </p>
         </div>
@@ -104,6 +108,8 @@ export default function EvidenceList({ evidence = [] }) {
                     ? ` · bbox (${ev.location.x0}, ${ev.location.y0}, ${ev.location.x1}, ${ev.location.y1})`
                     : ""
                 }`
+              : ev.region
+              ? `${ev.content_location || "Region"} · box (${ev.region.x0}, ${ev.region.y0}, ${ev.region.x1}, ${ev.region.y1})`
               : ev.content_location || "Document-level";
 
             return (
@@ -124,7 +130,7 @@ export default function EvidenceList({ evidence = [] }) {
                       {ev.severity}
                     </span>
                     <span className="shrink-0 rounded-md border border-tm-border bg-tm-bg/70 px-2 py-0.5 font-mono text-[10px] text-tm-purple-light">
-                      {CATEGORY_LABELS[ev.category] || ev.category}
+                      {categoryLabels[ev.category] || ev.category}
                     </span>
                     <span className="font-semibold text-tm-text break-words">
                       {ev.title}

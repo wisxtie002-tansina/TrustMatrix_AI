@@ -1,17 +1,18 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
+  Activity,
   ArrowRight,
+  Camera,
   CheckCircle2,
+  CopyCheck,
   Cpu,
-  Eraser,
-  Layers,
+  Flame,
   ScanEye,
-  Sparkles,
-  UserCheck,
 } from "lucide-react";
 import CameraCapture from "../components/CameraCapture.jsx";
 import FileUpload from "../components/FileUpload.jsx";
+import ImageForensicsSummary from "../components/ImageForensicsSummary.jsx";
 import OCRViewer from "../components/OCRViewer.jsx";
 import PageHeader from "../components/PageHeader.jsx";
 import SectionCard from "../components/SectionCard.jsx";
@@ -20,40 +21,52 @@ import { formatFileSize, getScanPreviewUrl, getScans } from "../services/api.js"
 
 const FORENSIC_CAPABILITIES = [
   {
-    title: "AI-Generated Image Indicators",
-    icon: Sparkles,
+    title: "EXIF, XMP & GPS Privacy Audit",
+    icon: Camera,
+    badgeStatus: "connected",
+    badgeLabel: "Active",
     description:
-      "Evaluates frequency-domain artifacts, unnatural texture regularity, and metadata markers associated with synthetic image generation.",
+      "Extracts camera make/model, timestamps, editing software signatures, and IFD1 thumbnails while strictly redacting precise GPS coordinates.",
   },
   {
-    title: "Image Manipulation",
-    icon: Cpu,
+    title: "Error Level Analysis (JPEG ELA)",
+    icon: Flame,
+    badgeStatus: "connected",
+    badgeLabel: "Active (JPEG)",
     description:
-      "Checks Error Level Analysis (ELA), JPEG recompression blocks, resampling traces, and localized noise residual inconsistencies.",
+      "Measures localized 8×8 DCT recompression differences and generates aligned heatmaps for JPEG uploads while cleanly marking PNG files Not Applicable.",
   },
   {
-    title: "Object Removal Indicators",
-    icon: Eraser,
+    title: "Local Noise Residual Analysis",
+    icon: Activity,
+    badgeStatus: "connected",
+    badgeLabel: "Active",
     description:
-      "Inspects patch-level continuity and inpainting boundary artifacts where elements may have been erased or patched over.",
+      "Isolates 2nd-order high-pass noise floors across non-edge blocks to surface regional smoothing or foreign sensor-grain patches.",
   },
   {
-    title: "Background Replacement",
-    icon: Layers,
+    title: "Copy-Move Duplication Detection",
+    icon: CopyCheck,
+    badgeStatus: "connected",
+    badgeLabel: "Active",
     description:
-      "Detects edge-matte transitions, lighting/noise mismatches, and compression differences between foreground subjects and backgrounds.",
+      "Pairs OpenCV ORB keypoints with RANSAC consensus and dense patch ZNCC verification while filtering repetitive natural textures.",
   },
   {
-    title: "Deepfake Indicators",
-    icon: UserCheck,
-    description:
-      "Integrates verified pretrained face-manipulation models in Phase 8 while clearly labeling experimental model boundaries.",
-  },
-  {
-    title: "Suspicious Region Visualization",
+    title: "Interpolation & Resampling (2D FFT)",
     icon: ScanEye,
+    badgeStatus: "connected",
+    badgeLabel: "Active",
     description:
-      "Displays original and analyzed images side by side with spatial overlays only when backed by genuine forensic signal output.",
+      "Evaluates 4-neighbor linear prediction residuals in 2D frequency space, separating standard JPEG 8×8 grid harmonics from scaling traces.",
+  },
+  {
+    title: "Pretrained Deep Forensic Models",
+    icon: Cpu,
+    badgeStatus: "planned",
+    badgeLabel: "Deferred",
+    description:
+      "Optional ONNX Runtime adapter audits TruFor and ViT/SwinV2 candidates by license and calibration; withheld until locally verified.",
   },
 ];
 
@@ -95,11 +108,11 @@ export default function ImageForensicsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Image Forensics"
-        description="Upload JPG, JPEG, PNG images, screenshots, or camera captures for non-destructive OpenCV preprocessing, Bangla/English OCR, and Phase 8 forensic queuing."
+        description="Upload JPG, JPEG, PNG images, screenshots, or camera captures for EXIF metadata, JPEG ELA, noise residuals, copy-move, 2D FFT resampling forensics, and Bangla/English OCR."
         badge={
           <StatusBadge
             status="connected"
-            label="Intake & OCR Active · Forensics Engine Phase 8"
+            label="Phase 8 Image Forensics & OCR Active"
           />
         }
       />
@@ -280,6 +293,14 @@ export default function ImageForensicsPage() {
       )}
 
       {activeOcrScanId && (
+        <ImageForensicsSummary
+          key={`img-forensics-${activeOcrScanId}`}
+          scanId={activeOcrScanId}
+          filename={activeOcrFilename}
+        />
+      )}
+
+      {activeOcrScanId && (
         <OCRViewer
           key={activeOcrScanId}
           scanId={activeOcrScanId}
@@ -295,7 +316,12 @@ export default function ImageForensicsPage() {
             <SectionCard
               key={item.title}
               title={item.title}
-              action={<StatusBadge status="planned" label="Phase 8" />}
+              action={
+                <StatusBadge
+                  status={item.badgeStatus || "planned"}
+                  label={item.badgeLabel || "Phase 8"}
+                />
+              }
             >
               <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg border border-tm-purple/30 bg-tm-purple/10 text-tm-purple-light">
                 <Icon aria-hidden="true" className="h-4 w-4" />

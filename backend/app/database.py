@@ -2,6 +2,7 @@
 
 import logging
 
+import certifi
 from pymongo import ASCENDING, DESCENDING, MongoClient
 from pymongo.database import Database
 from pymongo.errors import PyMongoError
@@ -39,13 +40,21 @@ def _get_or_create_client() -> MongoClient:
     global _client
     if _client is None:
         settings = get_settings()
-        _client = MongoClient(
-            settings.mongodb_uri,
-            serverSelectionTimeoutMS=settings.mongo_server_selection_timeout_ms,
-            connectTimeoutMS=settings.mongo_connect_timeout_ms,
-            socketTimeoutMS=settings.mongo_socket_timeout_ms,
-            tz_aware=True,
-        )
+        uri_lower = settings.mongodb_uri.lower()
+        client_kwargs: dict[str, object] = {
+            "serverSelectionTimeoutMS": settings.mongo_server_selection_timeout_ms,
+            "connectTimeoutMS": settings.mongo_connect_timeout_ms,
+            "socketTimeoutMS": settings.mongo_socket_timeout_ms,
+            "tz_aware": True,
+        }
+        if (
+            uri_lower.startswith("mongodb+srv://")
+            or "tls=true" in uri_lower
+            or "ssl=true" in uri_lower
+        ):
+            client_kwargs["tlsCAFile"] = certifi.where()
+
+        _client = MongoClient(settings.mongodb_uri, **client_kwargs)
     return _client
 
 

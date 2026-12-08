@@ -93,6 +93,10 @@ class ScanResponse(BaseModel):
     text_detection_latest_run_id: str | None = None
     text_detection_completed_at: datetime | None = None
     text_detection_error: str | None = None
+    image_forensics_status: str = "not_started"
+    image_forensics_latest_run_id: str | None = None
+    image_forensics_completed_at: datetime | None = None
+    image_forensics_error: str | None = None
     created_at: datetime
     updated_at: datetime
 
@@ -165,6 +169,7 @@ class ScanUploadResponse(BaseModel):
     ocr_status: str = "not_started"
     forensics_status: str = "not_started"
     text_detection_status: str = "not_started"
+    image_forensics_status: str = "not_started"
     created_at: datetime
     message: str
 

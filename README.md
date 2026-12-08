@@ -80,8 +80,6 @@ TrustmatrixAI/
 │   │   ├── App.jsx             # Application routes and shared layout
 │   │   ├── main.jsx
 │   │   └── index.css
-│   ├── .env                    # Public frontend env (VITE_API_BASE_URL)
-│   ├── .env.example
 │   ├── index.html
 │   ├── package.json
 │   └── vite.config.js
@@ -90,7 +88,7 @@ TrustmatrixAI/
 │   ├── OCR_WORKFLOW.md
 │   ├── DOCUMENT_FORENSICS.md
 │   └── AI_TEXT_DETECTION.md
-├── .env                        # Local backend env (gitignored)
+├── .env                        # Local backend + frontend env (gitignored; Vite reads VITE_* from here)
 ├── .env.example
 ├── .gitignore
 └── README.md
@@ -133,6 +131,7 @@ Phase 6 dependencies are included in the same requirements file. Tesseract and i
    PDF_OCR_DPI=220
    PDF_MAX_PAGES=50
    HANDWRITING_OCR_ENABLED=false
+   VITE_API_BASE_URL=http://127.0.0.1:8000
    ```
 3. On startup, the backend connects to `trustmatrix` and idempotently initializes these nine collections and their indexes: `scans`, `scan_files`, `page_analyses`, `ocr_results`, `evidence`, `detection_results`, `qr_analyses`, `barcode_analyses`, and `reports`.
 
@@ -160,10 +159,11 @@ Phase 6 stores run summaries in `detection_results`, findings in `evidence`, and
 
 ## Frontend Installation
 
-1. Copy `frontend/.env.example` to `frontend/.env` (if needed):
+1. The frontend reads its environment from the project-root `.env` (`envDir` in `frontend/vite.config.js`); there is no separate `frontend/.env`. Make sure the root `.env` contains:
    ```env
    VITE_API_BASE_URL=http://127.0.0.1:8000
    ```
+   Only `VITE_`-prefixed variables are exposed to the browser bundle; never give a secret a `VITE_` prefix.
 2. Install frontend packages:
    ```bash
    cd frontend

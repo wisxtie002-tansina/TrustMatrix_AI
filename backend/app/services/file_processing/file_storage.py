@@ -7,7 +7,7 @@ import uuid
 
 from app.services.file_processing.file_hash import compute_sha256_bytes
 
-STORAGE_SUBDIRS: tuple[str, ...] = ("uploads", "processed", "texts", "temp")
+STORAGE_SUBDIRS: tuple[str, ...] = ("uploads", "processed", "texts", "forensics", "temp")
 
 
 @dataclass(frozen=True)
@@ -121,6 +121,23 @@ def save_processed_bytes(
         clean_ext = f".{clean_ext}"
     stored_filename = f"{file_id}_processed{clean_ext}"
     return _atomic_write_bytes(data, "processed", stored_filename, storage_root)
+
+
+def save_forensic_artifact_bytes(
+    data: bytes,
+    scan_id: str,
+    run_id: str,
+    artifact_key: str,
+    extension: str,
+    storage_root: Path,
+) -> str:
+    """Save a generated forensic visualization PNG under `forensics/` without touching the original."""
+    clean_ext = extension.lower()
+    if not clean_ext.startswith("."):
+        clean_ext = f".{clean_ext}"
+    safe_key = "".join(ch if (ch.isalnum() or ch in {"_", "-"}) else "_" for ch in artifact_key)
+    stored_filename = f"{scan_id}_{run_id}_{safe_key}{clean_ext}"
+    return _atomic_write_bytes(data, "forensics", stored_filename, storage_root)
 
 
 def save_text_utf8(text: str, storage_root: Path) -> StoredFileResult:

@@ -480,3 +480,62 @@ export async function getTextDetectionByRun(scanId, detectionRunId) {
     )}/text-detection/${encodeURIComponent(detectionRunId)}`
   );
 }
+
+/**
+ * Fetch Phase 8 Image Forensics engine capability and model-adapter status from GET /api/v1/image-forensics/health.
+ */
+export async function getImageForensicsHealth() {
+  return apiRequest("/api/v1/image-forensics/health");
+}
+
+/**
+ * Execute Phase 8 Image Forensics analysis on a stored image scan via POST /api/v1/scans/{scan_id}/image-forensics.
+ */
+export async function runImageForensics(scanId) {
+  if (!scanId) {
+    throw new Error("A valid scan ID is required to run image forensics.");
+  }
+  return apiRequest(
+    `/api/v1/scans/${encodeURIComponent(scanId)}/image-forensics`,
+    {
+      method: "POST",
+      timeoutMs: 90000,
+    }
+  );
+}
+
+/**
+ * Retrieve the latest Phase 8 Image Forensics run and run history via GET /api/v1/scans/{scan_id}/image-forensics.
+ */
+export async function getImageForensics(scanId) {
+  if (!scanId) {
+    throw new Error("A valid scan ID is required.");
+  }
+  return apiRequest(
+    `/api/v1/scans/${encodeURIComponent(scanId)}/image-forensics`
+  );
+}
+
+/**
+ * Retrieve a specific historical Phase 8 Image Forensics run via GET /api/v1/scans/{scan_id}/image-forensics/{run_id}.
+ */
+export async function getImageForensicsByRun(scanId, runId) {
+  if (!scanId || !runId) {
+    throw new Error("Valid scan ID and image forensic run ID are required.");
+  }
+  return apiRequest(
+    `/api/v1/scans/${encodeURIComponent(
+      scanId
+    )}/image-forensics/${encodeURIComponent(runId)}`
+  );
+}
+
+/**
+ * Build a safe URL to stream a generated Phase 8 forensic PNG visualization artifact.
+ */
+export function getImageForensicArtifactUrl(scanId, artifactName, runId = null) {
+  const base = `${API_BASE_URL}/api/v1/scans/${encodeURIComponent(
+    scanId
+  )}/image-forensics/artifacts/${encodeURIComponent(artifactName)}`;
+  return runId ? `${base}?run_id=${encodeURIComponent(runId)}` : base;
+}

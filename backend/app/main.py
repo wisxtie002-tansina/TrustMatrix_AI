@@ -15,6 +15,7 @@ from app.database import close_mongodb_connection, connect_to_mongodb
 from app.routes.dashboard import router as dashboard_router
 from app.routes.forensics import router as forensics_router
 from app.routes.health import router as health_router
+from app.routes.image_forensics import router as image_forensics_router
 from app.routes.ocr import router as ocr_router
 from app.routes.scans import router as scans_router
 from app.routes.text_detection import router as text_detection_router
@@ -122,4 +123,5 @@ app.include_router(scans_router)
 app.include_router(dashboard_router)
 app.include_router(ocr_router)
 app.include_router(forensics_router)
+app.include_router(image_forensics_router)
 app.include_router(text_detection_router)

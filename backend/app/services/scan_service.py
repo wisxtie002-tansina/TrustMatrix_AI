@@ -66,6 +66,10 @@ def _attach_file_summaries(db: Database, scans: list[dict]) -> list[dict]:
         item.setdefault("text_detection_latest_run_id", None)
         item.setdefault("text_detection_completed_at", None)
         item.setdefault("text_detection_error", None)
+        item.setdefault("image_forensics_status", "not_started")
+        item.setdefault("image_forensics_latest_run_id", None)
+        item.setdefault("image_forensics_completed_at", None)
+        item.setdefault("image_forensics_error", None)
 
     return scans
 
@@ -93,6 +97,10 @@ def create_scan(db: Database, payload: ScanCreate) -> dict:
         "text_detection_latest_run_id": None,
         "text_detection_completed_at": None,
         "text_detection_error": None,
+        "image_forensics_status": "not_started",
+        "image_forensics_latest_run_id": None,
+        "image_forensics_completed_at": None,
+        "image_forensics_error": None,
         "created_at": now,
         "updated_at": now,
     }
@@ -184,6 +192,12 @@ def delete_scan(
             },
         )
     )
+    forensic_artifact_docs = list(
+        db["detection_results"].find(
+            {"scan_id": scan_id, "module": "image_forensics"},
+            {"_id": False, "artifacts": True},
+        )
+    )
 
     result = db["scans"].delete_one({"scan_id": scan_id})
     if result.deleted_count != 1:
@@ -198,6 +212,13 @@ def delete_scan(
     for fdoc in file_docs:
         safe_delete_stored_file(root, fdoc.get("relative_storage_path"))
         safe_delete_stored_file(root, fdoc.get("processed_relative_path"))
+
+    for adoc in forensic_artifact_docs:
+        artifacts = adoc.get("artifacts")
+        if isinstance(artifacts, dict):
+            for info in artifacts.values():
+                if isinstance(info, dict):
+                    safe_delete_stored_file(root, info.get("relative_storage_path"))
 
     return True
 
@@ -270,6 +291,10 @@ def create_uploaded_scan(
         "text_detection_latest_run_id": None,
         "text_detection_completed_at": None,
         "text_detection_error": None,
+        "image_forensics_status": "not_started",
+        "image_forensics_latest_run_id": None,
+        "image_forensics_completed_at": None,
+        "image_forensics_error": None,
         "created_at": now,
         "updated_at": now,
     }
@@ -333,6 +358,7 @@ def create_uploaded_scan(
         "ocr_status": "not_started",
         "forensics_status": "not_started",
         "text_detection_status": "not_started",
+        "image_forensics_status": "not_started",
         "created_at": now,
         "message": default_msg,
     }
@@ -402,6 +428,10 @@ def create_text_scan(
         "text_detection_latest_run_id": None,
         "text_detection_completed_at": None,
         "text_detection_error": None,
+        "image_forensics_status": "not_started",
+        "image_forensics_latest_run_id": None,
+        "image_forensics_completed_at": None,
+        "image_forensics_error": None,
         "created_at": now,
         "updated_at": now,
     }

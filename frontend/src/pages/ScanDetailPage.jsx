@@ -4,6 +4,7 @@ import { ArrowLeft, FileQuestion, RefreshCw } from "lucide-react";
 import EmptyState from "../components/EmptyState.jsx";
 import ErrorMessage from "../components/ErrorMessage.jsx";
 import ForensicsSummary from "../components/ForensicsSummary.jsx";
+import ImageForensicsSummary from "../components/ImageForensicsSummary.jsx";
 import LoadingState from "../components/LoadingState.jsx";
 import OCRViewer from "../components/OCRViewer.jsx";
 import PageHeader from "../components/PageHeader.jsx";
@@ -305,6 +306,14 @@ export default function ScanDetailPage() {
               <ForensicsSummary
                 key={`forensics-${scan.scan_id}`}
                 scanId={scan.scan_id}
+              />
+            )}
+
+            {scan.input_type === "image" && (
+              <ImageForensicsSummary
+                key={`img-forensics-${scan.scan_id}`}
+                scanId={scan.scan_id}
+                filename={scan.original_filename || "image"}
               />
             )}
 
