@@ -1,0 +1,482 @@
+/**
+ * Reusable Fetch and XMLHttpRequest API client for TrustMatrix AI.
+ * Centralizes backend base URL configuration, error handling, and upload progress.
+ */
+
+const RAW_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+export const API_BASE_URL = RAW_BASE_URL.replace(/\/+$/, "");
+
+const DEFAULT_TIMEOUT_MS = 8000;
+const UPLOAD_TIMEOUT_MS = 60000;
+
+/**
+ * Format a byte count into a readable KB or MB string.
+ */
+export function formatFileSize(bytes) {
+  if (bytes === null || bytes === undefined || Number.isNaN(Number(bytes))) {
+    return "—";
+  }
+  const value = Number(bytes);
+  if (value < 1024) {
+    return `${value} B`;
+  }
+  if (value < 1024 * 1024) {
+    return `${(value / 1024).toFixed(1)} KB`;
+  }
+  return `${(value / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+/**
+ * Perform an HTTP request against the FastAPI backend.
+ * Handles timeouts, network errors, HTTP errors, invalid JSON, and empty responses.
+ */
+export async function apiRequest(path, options = {}) {
+  const {
+    method = "GET",
+    body,
+    headers = {},
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+  } = options;
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
+  const requestHeaders = {
+    Accept: "application/json",
+    ...headers,
+  };
+
+  if (body !== undefined && !(body instanceof FormData)) {
+    requestHeaders["Content-Type"] = "application/json";
+  }
+
+  try {
+    const response = await fetch(`${API_BASE_URL}${path}`, {
+      method,
+      headers: requestHeaders,
+      body:
+        body === undefined || body instanceof FormData
+          ? body
+          : JSON.stringify(body),
+      signal: controller.signal,
+    });
+
+    if (response.status === 204) {
+      return null;
+    }
+
+    const rawText = await response.text();
+    const contentType = response.headers.get("content-type") || "";
+    const expectsJson = contentType.includes("application/json");
+
+    let data = null;
+    if (rawText.trim().length > 0) {
+      if (expectsJson) {
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          const parseError = new Error(
+            "Received malformed JSON from the backend server."
+          );
+          parseError.status = response.status;
+          throw parseError;
+        }
+      } else {
+        data = rawText;
+      }
+    }
+
+    if (!response.ok) {
+      let detailMessage =
+        data && typeof data === "object" && typeof data.detail === "string"
+          ? data.detail
+          : `Request failed with HTTP status ${response.status}.`;
+      if (
+        data &&
+        typeof data === "object" &&
+        Array.isArray(data.errors) &&
+        data.errors.length > 0 &&
+        typeof data.errors[0]?.msg === "string"
+      ) {
+        detailMessage = `${detailMessage} (${data.errors[0].msg})`;
+      }
+      const error = new Error(detailMessage);
+      error.status = response.status;
+      error.data = data;
+      throw error;
+    }
+
+    return data;
+  } catch (error) {
+    if (error.name === "AbortError") {
+      const timeoutError = new Error(
+        "Backend request timed out. Verify FastAPI is running on port 8000."
+      );
+      timeoutError.isNetworkError = true;
+      throw timeoutError;
+    }
+    if (error.status === undefined) {
+      error.isNetworkError = true;
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+/**
+ * Fetch live backend & MongoDB health status.
+ */
+export async function getHealth() {
+  try {
+    const data = await apiRequest("/api/v1/health");
+    return {
+      reachable: true,
+      httpStatus: 200,
+      data,
+      error: null,
+    };
+  } catch (error) {
+    if (error.status === 503 && error.data && typeof error.data === "object") {
+      return {
+        reachable: true,
+        httpStatus: 503,
+        data: error.data,
+        error: "Backend is running, but MongoDB is disconnected.",
+      };
+    }
+
+    return {
+      reachable: false,
+      httpStatus: error.status ?? null,
+      data: null,
+      error:
+        error.message ||
+        "Unable to reach the FastAPI backend at " + API_BASE_URL,
+    };
+  }
+}
+
+/**
+ * Fetch paginated scan records from GET /api/v1/scans.
+ */
+export async function getScans(params = {}) {
+  const query = new URLSearchParams();
+  if (params.skip !== undefined) query.set("skip", String(params.skip));
+  if (params.limit !== undefined) query.set("limit", String(params.limit));
+  if (params.status) query.set("status", params.status);
+  if (params.inputType) query.set("input_type", params.inputType);
+  const qs = query.toString();
+
+  const data = await apiRequest(`/api/v1/scans${qs ? `?${qs}` : ""}`);
+  if (!data || !Array.isArray(data.scans)) {
+    return { scans: [], total: 0, skip: 0, limit: params.limit || 20 };
+  }
+  return data;
+}
+
+/**
+ * Fetch an individual scan record from GET /api/v1/scans/{scan_id}.
+ */
+export async function getScanById(scanId) {
+  if (!scanId) {
+    throw new Error("A valid scan ID is required.");
+  }
+  return apiRequest(`/api/v1/scans/${encodeURIComponent(scanId)}`);
+}
+
+/**
+ * Fetch safe file metadata associated with a scan from GET /api/v1/scans/{scan_id}/files.
+ */
+export async function getScanFiles(scanId) {
+  if (!scanId) {
+    throw new Error("A valid scan ID is required.");
+  }
+  const data = await apiRequest(
+    `/api/v1/scans/${encodeURIComponent(scanId)}/files`
+  );
+  return Array.isArray(data) ? data : [];
+}
+
+/**
+ * Build a safe preview URL for original or processed image variants.
+ */
+export function getScanPreviewUrl(scanId, variant = "original") {
+  return `${API_BASE_URL}/api/v1/scans/${encodeURIComponent(
+    scanId
+  )}/preview/${encodeURIComponent(variant)}`;
+}
+
+/**
+ * Fetch real MongoDB-backed dashboard summary from GET /api/v1/dashboard/summary.
+ */
+export async function getDashboardSummary() {
+  const data = await apiRequest("/api/v1/dashboard/summary");
+  if (!data || typeof data !== "object") {
+    throw new Error("Received an empty dashboard summary response.");
+  }
+  return data;
+}
+
+/**
+ * Upload a file via XMLHttpRequest to POST /api/v1/scans/upload with real byte progress
+ * and optional cancellation support.
+ */
+export function uploadFile(file, options = {}) {
+  const {
+    source = "upload",
+    onProgress,
+    signal,
+    timeoutMs = UPLOAD_TIMEOUT_MS,
+  } = options;
+
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("source", source);
+
+    xhr.open("POST", `${API_BASE_URL}/api/v1/scans/upload`, true);
+    xhr.timeout = timeoutMs;
+    xhr.setRequestHeader("Accept", "application/json");
+
+    const handleAbortSignal = () => {
+      xhr.abort();
+    };
+
+    if (signal) {
+      if (signal.aborted) {
+        const abortErr = new Error("Upload canceled.");
+        abortErr.isCanceled = true;
+        reject(abortErr);
+        return;
+      }
+      signal.addEventListener("abort", handleAbortSignal, { once: true });
+    }
+
+    const cleanupSignal = () => {
+      if (signal) {
+        signal.removeEventListener("abort", handleAbortSignal);
+      }
+    };
+
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable && typeof onProgress === "function") {
+        const percent = Math.round((event.loaded / event.total) * 100);
+        onProgress(percent);
+      }
+    };
+
+    xhr.onload = () => {
+      cleanupSignal();
+      let parsed = null;
+      if (xhr.responseText && xhr.responseText.trim().length > 0) {
+        try {
+          parsed = JSON.parse(xhr.responseText);
+        } catch {
+          const jsonErr = new Error(
+            "Received an invalid JSON response from the upload server."
+          );
+          jsonErr.status = xhr.status;
+          reject(jsonErr);
+          return;
+        }
+      }
+
+      if (xhr.status >= 200 && xhr.status < 300) {
+        if (typeof onProgress === "function") {
+          onProgress(100);
+        }
+        resolve(parsed);
+        return;
+      }
+
+      const detail =
+        parsed && typeof parsed === "object" && typeof parsed.detail === "string"
+          ? parsed.detail
+          : `Upload failed with HTTP status ${xhr.status}.`;
+      const httpErr = new Error(detail);
+      httpErr.status = xhr.status;
+      httpErr.data = parsed;
+      reject(httpErr);
+    };
+
+    xhr.onerror = () => {
+      cleanupSignal();
+      const netErr = new Error(
+        "Network error while uploading file. Ensure the FastAPI backend is running on port 8000."
+      );
+      netErr.isNetworkError = true;
+      reject(netErr);
+    };
+
+    xhr.ontimeout = () => {
+      cleanupSignal();
+      const timeErr = new Error("File upload timed out.");
+      timeErr.isNetworkError = true;
+      reject(timeErr);
+    };
+
+    xhr.onabort = () => {
+      cleanupSignal();
+      const cancelErr = new Error("Upload canceled by user.");
+      cancelErr.isCanceled = true;
+      reject(cancelErr);
+    };
+
+    xhr.send(formData);
+  });
+}
+
+/**
+ * Submit pasted Bangla, English, or mixed-language text to POST /api/v1/scans/text.
+ */
+export async function submitText(text) {
+  return apiRequest("/api/v1/scans/text", {
+    method: "POST",
+    body: { text },
+    timeoutMs: 15000,
+  });
+}
+
+/**
+ * Fetch Tesseract, language model, and handwriting adapter diagnostics from GET /api/v1/ocr/health.
+ */
+export async function getOcrHealth() {
+  return apiRequest("/api/v1/ocr/health");
+}
+
+/**
+ * Trigger OCR or native text extraction for a stored scan via POST /api/v1/scans/{scan_id}/ocr.
+ */
+export async function runScanOcr(scanId, options = {}) {
+  if (!scanId) {
+    throw new Error("A valid scan ID is required to run OCR.");
+  }
+  const {
+    language = "auto",
+    forceOcr = false,
+    includeHandwriting = false,
+  } = options;
+
+  return apiRequest(`/api/v1/scans/${encodeURIComponent(scanId)}/ocr`, {
+    method: "POST",
+    body: {
+      language,
+      force_ocr: forceOcr,
+      include_handwriting: includeHandwriting,
+    },
+    timeoutMs: 90000,
+  });
+}
+
+/**
+ * Fetch stored page-wise OCR results for a scan from GET /api/v1/scans/{scan_id}/ocr.
+ */
+export async function getScanOcrResults(scanId) {
+  if (!scanId) {
+    throw new Error("A valid scan ID is required.");
+  }
+  return apiRequest(`/api/v1/scans/${encodeURIComponent(scanId)}/ocr`);
+}
+
+/**
+ * Fetch Phase 6 PDF & DOCX forensic capability and dependency diagnostics from GET /api/v1/forensics/health.
+ */
+export async function getForensicsHealth() {
+  return apiRequest("/api/v1/forensics/health");
+}
+
+/**
+ * Trigger a new read-only PDF or DOCX forensic analysis run via POST /api/v1/scans/{scan_id}/forensics.
+ */
+export async function runDocumentForensics(scanId) {
+  if (!scanId) {
+    throw new Error("A valid scan ID is required to run document forensics.");
+  }
+  return apiRequest(`/api/v1/scans/${encodeURIComponent(scanId)}/forensics`, {
+    method: "POST",
+    timeoutMs: 90000,
+  });
+}
+
+/**
+ * Retrieve the latest stored forensic run and historical run list via GET /api/v1/scans/{scan_id}/forensics.
+ */
+export async function getDocumentForensics(scanId) {
+  if (!scanId) {
+    throw new Error("A valid scan ID is required.");
+  }
+  return apiRequest(`/api/v1/scans/${encodeURIComponent(scanId)}/forensics`);
+}
+
+/**
+ * Retrieve a specific historical forensic run via GET /api/v1/scans/{scan_id}/forensics/{run_id}.
+ */
+export async function getDocumentForensicsByRun(scanId, runId) {
+  if (!scanId || !runId) {
+    throw new Error("Valid scan ID and forensic run ID are required.");
+  }
+  return apiRequest(
+    `/api/v1/scans/${encodeURIComponent(scanId)}/forensics/${encodeURIComponent(
+      runId
+    )}`
+  );
+}
+
+/**
+ * Fetch Phase 7 Bangla & English AI Text Detection engine and model diagnostics from GET /api/v1/text-detection/health.
+ */
+export async function getTextDetectionHealth() {
+  return apiRequest("/api/v1/text-detection/health");
+}
+
+/**
+ * Execute Phase 7 AI Text Detection on a stored scan via POST /api/v1/scans/{scan_id}/text-detection.
+ */
+export async function runTextDetection(scanId, options = {}) {
+  if (!scanId) {
+    throw new Error("A valid scan ID is required to run AI text detection.");
+  }
+  const { textSource = "auto", ocrPageNumbers = null } = options;
+  const payload = { text_source: textSource };
+  if (Array.isArray(ocrPageNumbers) && ocrPageNumbers.length > 0) {
+    payload.ocr_page_numbers = ocrPageNumbers;
+  }
+
+  return apiRequest(
+    `/api/v1/scans/${encodeURIComponent(scanId)}/text-detection`,
+    {
+      method: "POST",
+      body: payload,
+      timeoutMs: 60000,
+    }
+  );
+}
+
+/**
+ * Fetch the latest Phase 7 AI Text Detection run and run history via GET /api/v1/scans/{scan_id}/text-detection.
+ */
+export async function getTextDetection(scanId) {
+  if (!scanId) {
+    throw new Error("A valid scan ID is required.");
+  }
+  return apiRequest(
+    `/api/v1/scans/${encodeURIComponent(scanId)}/text-detection`
+  );
+}
+
+/**
+ * Fetch a specific historical Phase 7 AI Text Detection run via GET /api/v1/scans/{scan_id}/text-detection/{detection_run_id}.
+ */
+export async function getTextDetectionByRun(scanId, detectionRunId) {
+  if (!scanId || !detectionRunId) {
+    throw new Error("Valid scan ID and detection run ID are required.");
+  }
+  return apiRequest(
+    `/api/v1/scans/${encodeURIComponent(
+      scanId
+    )}/text-detection/${encodeURIComponent(detectionRunId)}`
+  );
+}

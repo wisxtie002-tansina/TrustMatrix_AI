@@ -1,0 +1,1343 @@
+{
+  "acquisition": {
+    "cache_hits_this_run": 91,
+    "completed_queries": 91,
+    "errors": [],
+    "incomplete_files": [],
+    "network_downloads_this_run": 0,
+    "planned_queries": 91,
+    "queries": [
+      {
+        "cache_file": "91e8c1f41e84c481337459f96bde320cb8d824190694ee9c6d776ed1296dedc2.json",
+        "partial_index": true,
+        "query_index": 0,
+        "record_count": 100
+      },
+      {
+        "cache_file": "e22c9b7a7c01c4dec8b7051d3f78d29638ae07a07b6b84e6ab52a132a41cc048.json",
+        "partial_index": true,
+        "query_index": 1,
+        "record_count": 60
+      },
+      {
+        "cache_file": "e19967c4c29c253dba98844b64953ffd44b2d3e4427925439965eb4f1677c737.json",
+        "partial_index": true,
+        "query_index": 2,
+        "record_count": 40
+      },
+      {
+        "cache_file": "d68d12f640705b6404ed1b1d77e7439f6a61131dcb520e221610de4f2bcd90c0.json",
+        "partial_index": true,
+        "query_index": 3,
+        "record_count": 40
+      },
+      {
+        "cache_file": "57e593d61395656cd0ca0810795f56aa282e1930d2416654b5d90abc1f27365a.json",
+        "partial_index": true,
+        "query_index": 4,
+        "record_count": 40
+      },
+      {
+        "cache_file": "e0808eca3bb13adfa1f71442c11ab619590e671da0588a9128c310482c36a1ca.json",
+        "partial_index": true,
+        "query_index": 5,
+        "record_count": 40
+      },
+      {
+        "cache_file": "6f36bacec3958861e10e4ea424dde7d5adf56661ea682a7703689c56d9c8938e.json",
+        "partial_index": true,
+        "query_index": 6,
+        "record_count": 40
+      },
+      {
+        "cache_file": "03b23daa2e0c11d2631814e2c23d32516c65d9665947fe28a0e3fa9e1e07c3ba.json",
+        "partial_index": true,
+        "query_index": 7,
+        "record_count": 40
+      },
+      {
+        "cache_file": "9a4bfb66da4eae287fd69d332b459f59d0fba25f25c51b8498e22cab86341359.json",
+        "partial_index": true,
+        "query_index": 8,
+        "record_count": 0
+      },
+      {
+        "cache_file": "ed183fba5db128f345a2156e11980f76209f4c22d7b9e42ed7bf1bfef96f9bb2.json",
+        "partial_index": true,
+        "query_index": 9,
+        "record_count": 0
+      },
+      {
+        "cache_file": "7103fa20b8c215e63b606bbcff137bbf21b571a5f28ab2d2ea43e276242fd75b.json",
+        "partial_index": true,
+        "query_index": 10,
+        "record_count": 0
+      },
+      {
+        "cache_file": "7f6c8f87501bcecb96252eb871fe7369526c5381b16e2f3a7115ac8c0157c1ed.json",
+        "partial_index": true,
+        "query_index": 11,
+        "record_count": 0
+      },
+      {
+        "cache_file": "9e493a45863a1fc10f7dbd663757ec123ebc109d58c509f453efda8c7000aafe.json",
+        "partial_index": true,
+        "query_index": 12,
+        "record_count": 0
+      },
+      {
+        "cache_file": "ed127e75747eec131b56f45cb936181921d0ebbc44b4afd67a42e5a4bc392974.json",
+        "partial_index": true,
+        "query_index": 13,
+        "record_count": 0
+      },
+      {
+        "cache_file": "613172dce29bda5206a181a6acaa813ed40e43dea78765cc3ffc75c14802646c.json",
+        "partial_index": true,
+        "query_index": 14,
+        "record_count": 0
+      },
+      {
+        "cache_file": "d08d16704f1008dbdd686d10e9928fafdaf249f0faa97a5c68ea1f0ce14b5dee.json",
+        "partial_index": true,
+        "query_index": 15,
+        "record_count": 0
+      },
+      {
+        "cache_file": "8fb76def6699e88a7885f468950a771e8ed52c1388af1dbdb694af398ab30273.json",
+        "partial_index": true,
+        "query_index": 16,
+        "record_count": 100
+      },
+      {
+        "cache_file": "e4d21ca8d92b1650ac264c779767e9dc34485bd78f05d9fe44b54b667df51986.json",
+        "partial_index": true,
+        "query_index": 17,
+        "record_count": 60
+      },
+      {
+        "cache_file": "647212407eb2b927676fd760b930127816eeb9f7a7dccb86ce639b2a0edc37d7.json",
+        "partial_index": true,
+        "query_index": 18,
+        "record_count": 40
+      },
+      {
+        "cache_file": "9ef14df72b78234cb4740bef1b9fc4937e0439b2b122e8a5e526027046b542bf.json",
+        "partial_index": true,
+        "query_index": 19,
+        "record_count": 40
+      },
+      {
+        "cache_file": "2a71712939ec8d3e17764f07bba278edf28b5c19b46c2526bf9ea145ec329b7e.json",
+        "partial_index": true,
+        "query_index": 20,
+        "record_count": 40
+      },
+      {
+        "cache_file": "10b9cf064d34fc969affd2d7e5ff55833fc2e2c6ce96ae3abea81dbbcdbd29b3.json",
+        "partial_index": true,
+        "query_index": 21,
+        "record_count": 40
+      },
+      {
+        "cache_file": "f33bf66de447b781ae14ee2c3154c94dc7b27552dd2aa010ef5ede1ebdc570b2.json",
+        "partial_index": true,
+        "query_index": 22,
+        "record_count": 40
+      },
+      {
+        "cache_file": "f646f21c0b9a2663268904b6eb2b517d72bcc3cd67f743cead14f73e1f554c54.json",
+        "partial_index": true,
+        "query_index": 23,
+        "record_count": 40
+      },
+      {
+        "cache_file": "8e8aff5c4543581fc5aad116388601339de56bd247c74027b8c30bf9b2bcffde.json",
+        "partial_index": true,
+        "query_index": 24,
+        "record_count": 100
+      },
+      {
+        "cache_file": "a05ca91369b68bce3e4c82a597eac42456a9ae14e4067887cf491a8f040704e9.json",
+        "partial_index": true,
+        "query_index": 25,
+        "record_count": 60
+      },
+      {
+        "cache_file": "b7ccfd9324ad3414b931139154f5c91a48492465a3cac5c111fcf79ee4c28b7d.json",
+        "partial_index": true,
+        "query_index": 26,
+        "record_count": 40
+      },
+      {
+        "cache_file": "d481be85109621aa7121a374e71bfd39b3f4117baf88029b2e6819db85f5fb7a.json",
+        "partial_index": true,
+        "query_index": 27,
+        "record_count": 40
+      },
+      {
+        "cache_file": "c6f2af42477a153921a3e2d548f93f4b86d5c585963839d08730566e68e686cf.json",
+        "partial_index": true,
+        "query_index": 28,
+        "record_count": 40
+      },
+      {
+        "cache_file": "640e7f5a1607581bce0e2e1dc183f6d9cfa5f838dfb7923a0adf8a61631ce95f.json",
+        "partial_index": true,
+        "query_index": 29,
+        "record_count": 40
+      },
+      {
+        "cache_file": "d61292e662b18f924d051375a3c38300e1177cb8ad41d82ad8d5ba9c8bb7a462.json",
+        "partial_index": true,
+        "query_index": 30,
+        "record_count": 40
+      },
+      {
+        "cache_file": "1acbbbfd96e54063233635182f58aa0637b448ff7174b0ebbf544e6b02cd86cd.json",
+        "partial_index": true,
+        "query_index": 31,
+        "record_count": 40
+      },
+      {
+        "cache_file": "2f93506720b94885ac68185ef2236c27ffe2b9aebb4168f196ec888939b8f38e.json",
+        "partial_index": true,
+        "query_index": 32,
+        "record_count": 0
+      },
+      {
+        "cache_file": "e09c0af0e90911bf09f93e98b21631e5ebaeb448d135cf55bbc76099e0720eef.json",
+        "partial_index": true,
+        "query_index": 33,
+        "record_count": 0
+      },
+      {
+        "cache_file": "c2aa416987eb33f3c354016fe41ba9f6fbda017d0e004d4f674119f1e60587ac.json",
+        "partial_index": true,
+        "query_index": 34,
+        "record_count": 0
+      },
+      {
+        "cache_file": "8b0c1caee09697771e1068c1fdc6e63c2027df4d32748d10e120a7d93265aee2.json",
+        "partial_index": true,
+        "query_index": 35,
+        "record_count": 0
+      },
+      {
+        "cache_file": "5dcf921e81e354db3ce7df806d620bce406c443086c08a4b33d7c9b64e6aea29.json",
+        "partial_index": true,
+        "query_index": 36,
+        "record_count": 0
+      },
+      {
+        "cache_file": "64e8bd9049014de183bf0fb162be518c317dc345c04594cc9701c7d3a772d986.json",
+        "partial_index": true,
+        "query_index": 37,
+        "record_count": 0
+      },
+      {
+        "cache_file": "cea58c81e09aa89338a37de0acb9a396e311121ef9d1ef3b1ff04171044adc2d.json",
+        "partial_index": true,
+        "query_index": 38,
+        "record_count": 0
+      },
+      {
+        "cache_file": "894af4297f1fcb7702698c4cd9492e7ca362ff83c6be50c3d404977e988f77ee.json",
+        "partial_index": true,
+        "query_index": 39,
+        "record_count": 0
+      },
+      {
+        "cache_file": "7acffae1119dfc6f0145be4bdb4d97557b06f21d5cf22eee38f3ed5fc1914795.json",
+        "partial_index": true,
+        "query_index": 40,
+        "record_count": 0
+      },
+      {
+        "cache_file": "c5558a86dce630e06fa6b497f1bc7c29a052779e4395787296f52399c0d40726.json",
+        "partial_index": true,
+        "query_index": 41,
+        "record_count": 0
+      },
+      {
+        "cache_file": "eb9ee0ce41973047e85266f93af00f43086abf5373573ef7e5642753a75a13ac.json",
+        "partial_index": true,
+        "query_index": 42,
+        "record_count": 0
+      },
+      {
+        "cache_file": "97d9cdba88c2f6cb0d039bdf89c2d6c9e5bd904eff6dc079c35bb49628d7bb40.json",
+        "partial_index": true,
+        "query_index": 43,
+        "record_count": 0
+      },
+      {
+        "cache_file": "c6c31c651d52912a1cad862f0e7e6c116ef5a780eee8038ea97f8e6e696f4f30.json",
+        "partial_index": true,
+        "query_index": 44,
+        "record_count": 0
+      },
+      {
+        "cache_file": "5d362f729e73536285180c13da29338f4a48bb26f24cdf44294df4e17abb204b.json",
+        "partial_index": true,
+        "query_index": 45,
+        "record_count": 0
+      },
+      {
+        "cache_file": "6ed4b1256a163ba63c9b282d593639b674528ac18febb5603458b080325e8e17.json",
+        "partial_index": true,
+        "query_index": 46,
+        "record_count": 0
+      },
+      {
+        "cache_file": "01bf8b5c3698a70a4ebd2801d7079c88c52029175dac80f19579e84516753b94.json",
+        "partial_index": true,
+        "query_index": 47,
+        "record_count": 0
+      },
+      {
+        "cache_file": "b95bcaa1263d80efa3366678a8cd374b45ef0c6d2266141cfcb96bf70dba86f0.json",
+        "partial_index": true,
+        "query_index": 48,
+        "record_count": 0
+      },
+      {
+        "cache_file": "a659fbb0d778d3bdc1bafa642dd7927f363c43789c1a6fc6ab94d03a2b823c34.json",
+        "partial_index": true,
+        "query_index": 49,
+        "record_count": 0
+      },
+      {
+        "cache_file": "fa88f73b433d57284074339de8ebaa3bfc758aad682df2beffb0993e143e9d23.json",
+        "partial_index": true,
+        "query_index": 50,
+        "record_count": 0
+      },
+      {
+        "cache_file": "85c170e3a67ae708634f6b72abb506bd25e5665cc2235e7d692ac7b4efef803e.json",
+        "partial_index": true,
+        "query_index": 51,
+        "record_count": 0
+      },
+      {
+        "cache_file": "7b54e00724e27d2b59ad2522bd76bf04ffb2cb0011705432c5b7d7d9174b277a.json",
+        "partial_index": true,
+        "query_index": 52,
+        "record_count": 0
+      },
+      {
+        "cache_file": "7c6e55aee64e68ee81f7ac666524721d172248d5b4ec7cdadeccbf002617c4ac.json",
+        "partial_index": true,
+        "query_index": 53,
+        "record_count": 0
+      },
+      {
+        "cache_file": "1799290697972da5afe2231e4b63408ab13ef5fddd5a328f1953f22084e75780.json",
+        "partial_index": true,
+        "query_index": 54,
+        "record_count": 0
+      },
+      {
+        "cache_file": "f109b3013740c9c079f70063354d75a55117becfc796810e3692e1adb06ace66.json",
+        "partial_index": true,
+        "query_index": 55,
+        "record_count": 0
+      },
+      {
+        "cache_file": "488f0971609939151ea50cbacea58b3230cf11f9b9a57bf32a76cf6abb1b110c.json",
+        "partial_index": true,
+        "query_index": 56,
+        "record_count": 25
+      },
+      {
+        "cache_file": "a16d6ca612419fabafa6c70c21dcfb64c3ce0b7807b1e2acc7fb9cb308e3cf30.json",
+        "partial_index": true,
+        "query_index": 57,
+        "record_count": 25
+      },
+      {
+        "cache_file": "f4c241d3b3c7d4c899360281b2e5c884d1f39bed5503347c499ae8422ed293cb.json",
+        "partial_index": true,
+        "query_index": 58,
+        "record_count": 25
+      },
+      {
+        "cache_file": "c625eb1647f817b60452d1b7452bccb862e0cadfe539436bbc062bf6eb74b2b8.json",
+        "partial_index": false,
+        "query_index": 59,
+        "record_count": 35
+      },
+      {
+        "cache_file": "86e9cf59de885d6864bac0fa8292e9cd552df9e01f334002f63194fbdf4ff3d3.json",
+        "partial_index": false,
+        "query_index": 60,
+        "record_count": 35
+      },
+      {
+        "cache_file": "9cd1f3e2a7d54cdcd2d82f417c26c970b41464ba1dc93e8684a3ff026037e708.json",
+        "partial_index": false,
+        "query_index": 61,
+        "record_count": 35
+      },
+      {
+        "cache_file": "8f791c690c40c2c22dbb57f197d046487314dee284f4fc0690f7b90a59fb5877.json",
+        "partial_index": false,
+        "query_index": 62,
+        "record_count": 35
+      },
+      {
+        "cache_file": "9a1b5335f802f97c70a3e2a04aaeae72e7618fe43b1348a0290c4e9d29a88292.json",
+        "partial_index": false,
+        "query_index": 63,
+        "record_count": 35
+      },
+      {
+        "cache_file": "509c4131070348af4dedf96e28437851118b87dffbbd9b25bf3773c7f8a1c075.json",
+        "partial_index": false,
+        "query_index": 64,
+        "record_count": 35
+      },
+      {
+        "cache_file": "728f1f705b5d6d60be435a392b8bb7dcd2a7abf1ae4a6a2f668fc047ff825bc6.json",
+        "partial_index": false,
+        "query_index": 65,
+        "record_count": 0
+      },
+      {
+        "cache_file": "0caa4f19f5c518d7de60cfe85db2c75d93098d0e30f870dfad977a27c10c23de.json",
+        "partial_index": false,
+        "query_index": 66,
+        "record_count": 0
+      },
+      {
+        "cache_file": "ecfaa75a89f8af0e51560529046f0c405533c9ee8eab9802e23425d9ad96218c.json",
+        "partial_index": false,
+        "query_index": 67,
+        "record_count": 35
+      },
+      {
+        "cache_file": "67c277f129e1b1fffe4f6852964f06954c83108d583ca18375b98bafd61f5254.json",
+        "partial_index": false,
+        "query_index": 68,
+        "record_count": 35
+      },
+      {
+        "cache_file": "fdb0b02f6a8943c51fe514bbc69f5d0def959ef73d7e548b6fbedcd9ce3db560.json",
+        "partial_index": false,
+        "query_index": 69,
+        "record_count": 35
+      },
+      {
+        "cache_file": "e6ef7f6a7fd3aa14626e22015a2cf84c1850d4f0d33b8947c99be105d98dc4bf.json",
+        "partial_index": false,
+        "query_index": 70,
+        "record_count": 35
+      },
+      {
+        "cache_file": "dd4d0f2d28dfb9c11d99295df42e08468f60eb40a18e6e07a3afb46cb06a23e2.json",
+        "partial_index": false,
+        "query_index": 71,
+        "record_count": 35
+      },
+      {
+        "cache_file": "46778500f561a416bd4dabe991c694d9301c95b0a5dcff0033eadbcf80eff9d6.json",
+        "partial_index": false,
+        "query_index": 72,
+        "record_count": 35
+      },
+      {
+        "cache_file": "e9fa153aea93e95d8aaf84ad0777b0353d3efe2699e29c52ea3607b1000d451d.json",
+        "partial_index": false,
+        "query_index": 73,
+        "record_count": 35
+      },
+      {
+        "cache_file": "db913ebc5568262187b01b7cf76e53083391dde26d5d551099cea9b72cf3e126.json",
+        "partial_index": false,
+        "query_index": 74,
+        "record_count": 35
+      },
+      {
+        "cache_file": "f03bcd8c43326ab2067ffd5eb498b1ffabfce98ce34b6328a6033c0bb1dfa71b.json",
+        "partial_index": false,
+        "query_index": 75,
+        "record_count": 12
+      },
+      {
+        "cache_file": "12e8399d4ae7531e54cd735bd787b34f26c8af9b651b9ff0a29d1b74abd0a73b.json",
+        "partial_index": false,
+        "query_index": 76,
+        "record_count": 12
+      },
+      {
+        "cache_file": "6271fc4e0cd408807a33bc86f455cc95e03668c85d147c02d730ab280b0f41b2.json",
+        "partial_index": false,
+        "query_index": 77,
+        "record_count": 12
+      },
+      {
+        "cache_file": "345361a3d215247dffe7eece60f613febe83739ce0487c83df9875c20464b0ea.json",
+        "partial_index": false,
+        "query_index": 78,
+        "record_count": 12
+      },
+      {
+        "cache_file": "36b5d9000696a6d4a90ffdab1b468106c3d0140c0e9d1ceb2b97609a613bb4c6.json",
+        "partial_index": false,
+        "query_index": 79,
+        "record_count": 12
+      },
+      {
+        "cache_file": "6a3ae5ab6420e376709e41deaff125eca29f6e690e4750cddaf3c0aa166f138a.json",
+        "partial_index": false,
+        "query_index": 80,
+        "record_count": 12
+      },
+      {
+        "cache_file": "5b31b3dead98fcf30f4ade750668aaa329c2e6596d30bfef25cb585e8460a39b.json",
+        "partial_index": false,
+        "query_index": 81,
+        "record_count": 12
+      },
+      {
+        "cache_file": "5b41027fac51cd176636ccc889272bd070c0d1cff4fd7db89a1304d80a8009c9.json",
+        "partial_index": false,
+        "query_index": 82,
+        "record_count": 12
+      },
+      {
+        "cache_file": "b292d43149fbbece793a7680bb61c4deda0ad7c3d63f67cdaee6bbf53e9d59a8.json",
+        "partial_index": false,
+        "query_index": 83,
+        "record_count": 12
+      },
+      {
+        "cache_file": "beb8ca0bc7483d41e1c2b353cf70a8b60e9b3f6f3967b4ac6a4f6275d1e86275.json",
+        "partial_index": false,
+        "query_index": 84,
+        "record_count": 12
+      },
+      {
+        "cache_file": "f97fe47f383a643128f6985612c00e7836e977e8c47115fd3ac73bc6a5ca6e06.json",
+        "partial_index": false,
+        "query_index": 85,
+        "record_count": 12
+      },
+      {
+        "cache_file": "4cddd162a236236e149ae200d4ddf5f925256c7b6ec6fbaf45eea7811bffbe18.json",
+        "partial_index": false,
+        "query_index": 86,
+        "record_count": 12
+      },
+      {
+        "cache_file": "676e2f23fffe08463bfc107907bd62ffe0b0e0130fdbdd5c13d69915a7c5bdf7.json",
+        "partial_index": false,
+        "query_index": 87,
+        "record_count": 12
+      },
+      {
+        "cache_file": "ce2ada9f7cfda66a987f7afcb7e43f84c50dea79f6439113e40717ca4e1ed342.json",
+        "partial_index": false,
+        "query_index": 88,
+        "record_count": 12
+      },
+      {
+        "cache_file": "e9175f6918d8d83ce0cfe6aefcadb47bc57b33c6b5727d34788cc8b9faf39163.json",
+        "partial_index": false,
+        "query_index": 89,
+        "record_count": 12
+      },
+      {
+        "cache_file": "a40832cae44b89d393feefed81fd6f2f5c50e81a1023c36571dc185d7c7e5c85.json",
+        "partial_index": false,
+        "query_index": 90,
+        "record_count": 12
+      }
+    ]
+  },
+  "acquisition_status": "complete_bounded_plan",
+  "artifacts": {
+    "collection/curated_english_raid_training.csv": {
+      "bytes": 2531984,
+      "sha256": "278bb6c4611ac6c3bcf29397705369951f98bcb4627cef9feeb0b14dc0bcbebf"
+    },
+    "collection/mage_ungrouped_quarantine.csv": {
+      "bytes": 1007125,
+      "sha256": "e8f6357c7837e2cff32f5d5d33a295925a5390aef5c40b37d60aaecfc771baba"
+    },
+    "collection/normalized_source_records.csv": {
+      "bytes": 3538904,
+      "sha256": "6adbe51b68d03b029a4dd7531485726278cae5d38f7e55aa220349af634b1c3f"
+    },
+    "curated_real_english_candidates.csv": {
+      "bytes": 2531984,
+      "sha256": "278bb6c4611ac6c3bcf29397705369951f98bcb4627cef9feeb0b14dc0bcbebf"
+    }
+  },
+  "combined_english_distributions": {
+    "author_source_groups": {
+      "ai_unique_groups": 60,
+      "human_unique_groups": 475,
+      "total_unique_groups": 477
+    },
+    "domain_class_balance": {
+      "abstracts": {
+        "ai_generated": 265,
+        "human_ratio": 0.3765,
+        "human_written": 160,
+        "total": 425
+      },
+      "books": {
+        "ai_generated": 265,
+        "human_ratio": 0.369,
+        "human_written": 155,
+        "total": 420
+      },
+      "news": {
+        "ai_generated": 265,
+        "human_ratio": 0.3765,
+        "human_written": 160,
+        "total": 425
+      }
+    },
+    "generation_method_distribution": {
+      "human_original": 475,
+      "raid_chatgpt_greedy_none": 60,
+      "raid_chatgpt_sampling_none": 60,
+      "raid_cohere-chat_greedy_none": 60,
+      "raid_cohere-chat_sampling_none": 60,
+      "raid_gpt4_greedy_none": 60,
+      "raid_gpt4_greedy_paraphrase": 39,
+      "raid_gpt4_sampling_none": 60,
+      "raid_gpt4_sampling_paraphrase": 36,
+      "raid_llama-chat_greedy_none": 60,
+      "raid_llama-chat_sampling_none": 60,
+      "raid_mistral-chat_greedy_none": 60,
+      "raid_mistral-chat_sampling_none": 60,
+      "raid_mpt-chat_greedy_none": 60,
+      "raid_mpt-chat_sampling_none": 60
+    },
+    "label_distribution": {
+      "ai_generated": 795,
+      "human_written": 475
+    },
+    "length_bucket_distribution": {
+      "long_151w_plus": 983,
+      "medium_61_150w": 285,
+      "short_15_60w": 2
+    },
+    "license_distribution": {
+      "MIT": 1270
+    },
+    "single_class_confounded_domains": [],
+    "source_distribution": {
+      "liamdugan/raid": 1270
+    },
+    "topic_domain_distribution": {
+      "abstracts": 425,
+      "books": 420,
+      "news": 425
+    },
+    "total_samples": 1270,
+    "word_length_quantiles": {
+      "ai_generated": {
+        "count": 795,
+        "max": 450,
+        "mean": 217.41,
+        "median": 211,
+        "min": 52,
+        "p25": 129,
+        "p75": 296
+      },
+      "human_written": {
+        "count": 475,
+        "max": 1992,
+        "mean": 362.41,
+        "median": 266,
+        "min": 127,
+        "p25": 197,
+        "p75": 454
+      },
+      "overall": {
+        "count": 1270,
+        "max": 1992,
+        "mean": 271.64,
+        "median": 230,
+        "min": 52,
+        "p25": 161,
+        "p75": 322
+      }
+    }
+  },
+  "conflicting_label_records_quarantined": 0,
+  "dataset_sources": [
+    {
+      "dataset": "liamdugan/raid",
+      "declared_license": "MIT",
+      "license_status": "publisher_dataset_card_verified",
+      "metadata_sha256": "3df3bc91c3040e3896873336971443be9ab81157b01b4def268c5fc1b5625675",
+      "metadata_url": "https://huggingface.co/api/datasets/liamdugan/raid",
+      "retrieved_at": "2026-12-07T14:55:06.007821+00:00",
+      "revision": "865cac74188466cb0c3b7574a10204007b57a459",
+      "source_url": "https://huggingface.co/datasets/liamdugan/raid"
+    },
+    {
+      "dataset": "yaful/MAGE",
+      "declared_license": "Apache-2.0",
+      "license_status": "publisher_dataset_card_verified",
+      "metadata_sha256": "2f4055571df04f6647bd71082dc224122eccad4ccba067d7bb0335b266d17e97",
+      "metadata_url": "https://huggingface.co/api/datasets/yaful/MAGE",
+      "retrieved_at": "2026-12-07T14:57:23.616475+00:00",
+      "revision": "342663f0a2b775455c023f5d36a1341ff0ec5402",
+      "source_url": "https://huggingface.co/datasets/yaful/MAGE"
+    }
+  ],
+  "dataset_version": "raid_mage_real_en_v1.1",
+  "duplicate_count": 0,
+  "duplicate_count_scope": "All adapted label-valid source records, including ungrouped MAGE; same-label exact redundancies and near-duplicate component redundancies. Conflicting-label components counted separately.",
+  "duplicate_id_count": 0,
+  "generated_at": "2026-12-07T16:38:58.712180+00:00",
+  "human_ai_distribution": {
+    "ai_generated": 795,
+    "human_written": 475
+  },
+  "known_limitations": [
+    "Bounded source-ordered slices are not random or representative of complete upstream corpora; quotas are acquisition budgets, not universal deployment guarantees.",
+    "RAID train domains selected here are English (abstracts, books, news); RAID extra includes Czech/German. Neither selected dataset establishes Bangla or Bangla-English coverage.",
+    "RAID source_id links a source document and all LLM generations derived from it, preventing prompt/document leakage across splits, though distinct documents by the same human author are not linked upstream.",
+    "MAGE flat rows expose text, label and src only; official split membership does not prove author/prompt isolation, so all 682 MAGE records are quarantined from training.",
+    "BanglaAiDetect (Zenodo 17225481) remains embargoed until 2026-12-30; Bangla and Mixed Bangla-English models remain unavailable rather than trained on domain-confounded or synthetic data.",
+    "Language validation uses script heuristics, not independent linguistic annotation; Latin-script non-English text may evade it.",
+    "Viewer partial-index queries cover only indexed data. Original response partial flags and immutable revision headers are retained.",
+    "Near-duplicate filtering detects lexical overlap (char 4-gram Jaccard >= 0.85) but cannot exclude all semantic paraphrases or cross-corpus author reuse."
+  ],
+  "label_valid_candidates_before_quality_filter": {
+    "ai_generated": 1171,
+    "human_written": 781
+  },
+  "language_coverage_status": {
+    "bangla": {
+      "human_ai_distribution": {},
+      "missing_data": [
+        "BanglaAiDetect (Zenodo 17225481, CC-BY-4.0) is embargoed until 2026-12-30 with zero downloadable files.",
+        "Standalone Bangla human news corpora and non-commercial synthetic instruction sets were rejected to prevent license violations and domain confounding."
+      ],
+      "status": "unavailable",
+      "sufficient_for_training": false,
+      "training_eligible_records": 0,
+      "valid_candidate_records": 0
+    },
+    "english": {
+      "grouping_scope": "source_document (raid_source_<source_id> keeps each source document and all derived LLM generations in the same split; individual human writer identities across distinct documents are not exposed upstream)",
+      "human_ai_distribution": {
+        "ai_generated": 795,
+        "human_written": 475
+      },
+      "missing_data": [],
+      "provenance_caveats": [
+        "RAID source_id enforces document/prompt-family split disjointness rather than multi-document human author identity.",
+        "yaful/MAGE records (682 rows) lack prompt/document/author identifiers and are strictly quarantined from training.",
+        "MIT is the publisher-declared dataset card license for liamdugan/raid; constituent third-party text rights are not independently re-adjudicated."
+      ],
+      "status": "eligible_source_document_grouped",
+      "sufficient_for_training": true,
+      "training_eligible_records": 1270,
+      "valid_candidate_records": 1270
+    },
+    "mixed": {
+      "human_ai_distribution": {},
+      "missing_data": [
+        "No verified open-license paired Human-vs-AI Bangla-English code-switched dataset is available without synthetic self-labeling.",
+        "Need matched domains, original provenance, generation metadata and independent author/source groups."
+      ],
+      "status": "unavailable",
+      "sufficient_for_training": false,
+      "training_eligible_records": 0,
+      "valid_candidate_records": 0
+    }
+  },
+  "language_distribution": {
+    "bangla": 0,
+    "english": 1270,
+    "mixed": 0
+  },
+  "licensing_status": {
+    "liamdugan/raid": {
+      "license": "MIT",
+      "scope": "Publisher dataset-card declaration; constituent-source rights are not independently adjudicated.",
+      "status": "publisher_dataset_card_verified"
+    },
+    "yaful/MAGE": {
+      "license": "Apache-2.0",
+      "scope": "Publisher dataset-card declaration; constituent-source rights are not independently adjudicated.",
+      "status": "publisher_dataset_card_verified"
+    }
+  },
+  "missing_provenance": {
+    "adaptation_missing_source_document_id": 0,
+    "author_identity": 1952,
+    "source_or_prompt_group": 682
+  },
+  "near_duplicate_count": 1,
+  "quality_gates_summary": {
+    "candidate_pool_removals": {
+      "exact_duplicates": 0,
+      "label_conflicts": 0,
+      "near_duplicates": 0
+    },
+    "cross_source_deduplication": {
+      "clean_retained_count": 1270,
+      "cross_label_conflicts_removed": 0,
+      "exact_duplicates_removed": 0,
+      "input_validated_count": 1270,
+      "near_duplicates_removed": 0
+    },
+    "near_duplicate_method": "normalized character 4-gram Jaccard >= 0.85; not semantic equivalence",
+    "source_audits": {
+      "liamdugan/raid": {
+        "deduplication_by_language": {
+          "bangla": {
+            "clean_retained_count": 0,
+            "cross_label_conflicts_removed": 0,
+            "exact_duplicates_removed": 0,
+            "input_validated_count": 0,
+            "near_duplicates_removed": 0
+          },
+          "english": {
+            "clean_retained_count": 1270,
+            "cross_label_conflicts_removed": 0,
+            "exact_duplicates_removed": 0,
+            "input_validated_count": 1270,
+            "near_duplicates_removed": 0
+          },
+          "mixed": {
+            "clean_retained_count": 0,
+            "cross_label_conflicts_removed": 0,
+            "exact_duplicates_removed": 0,
+            "input_validated_count": 0,
+            "near_duplicates_removed": 0
+          }
+        },
+        "distributions_by_language": {
+          "bangla": {
+            "author_source_groups": {
+              "ai_unique_groups": 0,
+              "human_unique_groups": 0,
+              "total_unique_groups": 0
+            },
+            "domain_class_balance": {},
+            "generation_method_distribution": {},
+            "label_distribution": {},
+            "length_bucket_distribution": {},
+            "license_distribution": {},
+            "single_class_confounded_domains": [],
+            "source_distribution": {},
+            "topic_domain_distribution": {},
+            "total_samples": 0,
+            "word_length_quantiles": {
+              "ai_generated": {
+                "count": 0,
+                "max": 0,
+                "mean": 0.0,
+                "median": 0,
+                "min": 0,
+                "p25": 0,
+                "p75": 0
+              },
+              "human_written": {
+                "count": 0,
+                "max": 0,
+                "mean": 0.0,
+                "median": 0,
+                "min": 0,
+                "p25": 0,
+                "p75": 0
+              },
+              "overall": {
+                "count": 0,
+                "max": 0,
+                "mean": 0.0,
+                "median": 0,
+                "min": 0,
+                "p25": 0,
+                "p75": 0
+              }
+            }
+          },
+          "english": {
+            "author_source_groups": {
+              "ai_unique_groups": 60,
+              "human_unique_groups": 475,
+              "total_unique_groups": 477
+            },
+            "domain_class_balance": {
+              "abstracts": {
+                "ai_generated": 265,
+                "human_ratio": 0.3765,
+                "human_written": 160,
+                "total": 425
+              },
+              "books": {
+                "ai_generated": 265,
+                "human_ratio": 0.369,
+                "human_written": 155,
+                "total": 420
+              },
+              "news": {
+                "ai_generated": 265,
+                "human_ratio": 0.3765,
+                "human_written": 160,
+                "total": 425
+              }
+            },
+            "generation_method_distribution": {
+              "human_original": 475,
+              "raid_chatgpt_greedy_none": 60,
+              "raid_chatgpt_sampling_none": 60,
+              "raid_cohere-chat_greedy_none": 60,
+              "raid_cohere-chat_sampling_none": 60,
+              "raid_gpt4_greedy_none": 60,
+              "raid_gpt4_greedy_paraphrase": 39,
+              "raid_gpt4_sampling_none": 60,
+              "raid_gpt4_sampling_paraphrase": 36,
+              "raid_llama-chat_greedy_none": 60,
+              "raid_llama-chat_sampling_none": 60,
+              "raid_mistral-chat_greedy_none": 60,
+              "raid_mistral-chat_sampling_none": 60,
+              "raid_mpt-chat_greedy_none": 60,
+              "raid_mpt-chat_sampling_none": 60
+            },
+            "label_distribution": {
+              "ai_generated": 795,
+              "human_written": 475
+            },
+            "length_bucket_distribution": {
+              "long_151w_plus": 983,
+              "medium_61_150w": 285,
+              "short_15_60w": 2
+            },
+            "license_distribution": {
+              "MIT": 1270
+            },
+            "single_class_confounded_domains": [],
+            "source_distribution": {
+              "liamdugan/raid": 1270
+            },
+            "topic_domain_distribution": {
+              "abstracts": 425,
+              "books": 420,
+              "news": 425
+            },
+            "total_samples": 1270,
+            "word_length_quantiles": {
+              "ai_generated": {
+                "count": 795,
+                "max": 450,
+                "mean": 217.41,
+                "median": 211,
+                "min": 52,
+                "p25": 129,
+                "p75": 296
+              },
+              "human_written": {
+                "count": 475,
+                "max": 1992,
+                "mean": 362.41,
+                "median": 266,
+                "min": 127,
+                "p25": 197,
+                "p75": 454
+              },
+              "overall": {
+                "count": 1270,
+                "max": 1992,
+                "mean": 271.64,
+                "median": 230,
+                "min": 52,
+                "p25": 161,
+                "p75": 322
+              }
+            }
+          },
+          "mixed": {
+            "author_source_groups": {
+              "ai_unique_groups": 0,
+              "human_unique_groups": 0,
+              "total_unique_groups": 0
+            },
+            "domain_class_balance": {},
+            "generation_method_distribution": {},
+            "label_distribution": {},
+            "length_bucket_distribution": {},
+            "license_distribution": {},
+            "single_class_confounded_domains": [],
+            "source_distribution": {},
+            "topic_domain_distribution": {},
+            "total_samples": 0,
+            "word_length_quantiles": {
+              "ai_generated": {
+                "count": 0,
+                "max": 0,
+                "mean": 0.0,
+                "median": 0,
+                "min": 0,
+                "p25": 0,
+                "p75": 0
+              },
+              "human_written": {
+                "count": 0,
+                "max": 0,
+                "mean": 0.0,
+                "median": 0,
+                "min": 0,
+                "p25": 0,
+                "p75": 0
+              },
+              "overall": {
+                "count": 0,
+                "max": 0,
+                "mean": 0.0,
+                "median": 0,
+                "min": 0,
+                "p25": 0,
+                "p75": 0
+              }
+            }
+          }
+        },
+        "overall_distributions": {
+          "author_source_groups": {
+            "ai_unique_groups": 60,
+            "human_unique_groups": 475,
+            "total_unique_groups": 477
+          },
+          "domain_class_balance": {
+            "abstracts": {
+              "ai_generated": 265,
+              "human_ratio": 0.3765,
+              "human_written": 160,
+              "total": 425
+            },
+            "books": {
+              "ai_generated": 265,
+              "human_ratio": 0.369,
+              "human_written": 155,
+              "total": 420
+            },
+            "news": {
+              "ai_generated": 265,
+              "human_ratio": 0.3765,
+              "human_written": 160,
+              "total": 425
+            }
+          },
+          "generation_method_distribution": {
+            "human_original": 475,
+            "raid_chatgpt_greedy_none": 60,
+            "raid_chatgpt_sampling_none": 60,
+            "raid_cohere-chat_greedy_none": 60,
+            "raid_cohere-chat_sampling_none": 60,
+            "raid_gpt4_greedy_none": 60,
+            "raid_gpt4_greedy_paraphrase": 39,
+            "raid_gpt4_sampling_none": 60,
+            "raid_gpt4_sampling_paraphrase": 36,
+            "raid_llama-chat_greedy_none": 60,
+            "raid_llama-chat_sampling_none": 60,
+            "raid_mistral-chat_greedy_none": 60,
+            "raid_mistral-chat_sampling_none": 60,
+            "raid_mpt-chat_greedy_none": 60,
+            "raid_mpt-chat_sampling_none": 60
+          },
+          "label_distribution": {
+            "ai_generated": 795,
+            "human_written": 475
+          },
+          "length_bucket_distribution": {
+            "long_151w_plus": 983,
+            "medium_61_150w": 285,
+            "short_15_60w": 2
+          },
+          "license_distribution": {
+            "MIT": 1270
+          },
+          "single_class_confounded_domains": [],
+          "source_distribution": {
+            "liamdugan/raid": 1270
+          },
+          "topic_domain_distribution": {
+            "abstracts": 425,
+            "books": 420,
+            "news": 425
+          },
+          "total_samples": 1270,
+          "word_length_quantiles": {
+            "ai_generated": {
+              "count": 795,
+              "max": 450,
+              "mean": 217.41,
+              "median": 211,
+              "min": 52,
+              "p25": 129,
+              "p75": 296
+            },
+            "human_written": {
+              "count": 475,
+              "max": 1992,
+              "mean": 362.41,
+              "median": 266,
+              "min": 127,
+              "p25": 197,
+              "p75": 454
+            },
+            "overall": {
+              "count": 1270,
+              "max": 1992,
+              "mean": 271.64,
+              "median": 230,
+              "min": 52,
+              "p25": 161,
+              "p75": 322
+            }
+          }
+        },
+        "provenance_only_ai_assisted_count": 0,
+        "raw_input_count": 1270,
+        "rejection_counts": {}
+      },
+      "yaful/MAGE": {
+        "deduplication_by_language": {
+          "bangla": {
+            "clean_retained_count": 0,
+            "cross_label_conflicts_removed": 0,
+            "exact_duplicates_removed": 0,
+            "input_validated_count": 0,
+            "near_duplicates_removed": 0
+          },
+          "english": {
+            "clean_retained_count": 0,
+            "cross_label_conflicts_removed": 0,
+            "exact_duplicates_removed": 0,
+            "input_validated_count": 0,
+            "near_duplicates_removed": 0
+          },
+          "mixed": {
+            "clean_retained_count": 0,
+            "cross_label_conflicts_removed": 0,
+            "exact_duplicates_removed": 0,
+            "input_validated_count": 0,
+            "near_duplicates_removed": 0
+          }
+        },
+        "distributions_by_language": {
+          "bangla": {
+            "author_source_groups": {
+              "ai_unique_groups": 0,
+              "human_unique_groups": 0,
+              "total_unique_groups": 0
+            },
+            "domain_class_balance": {},
+            "generation_method_distribution": {},
+            "label_distribution": {},
+            "length_bucket_distribution": {},
+            "license_distribution": {},
+            "single_class_confounded_domains": [],
+            "source_distribution": {},
+            "topic_domain_distribution": {},
+            "total_samples": 0,
+            "word_length_quantiles": {
+              "ai_generated": {
+                "count": 0,
+                "max": 0,
+                "mean": 0.0,
+                "median": 0,
+                "min": 0,
+                "p25": 0,
+                "p75": 0
+              },
+              "human_written": {
+                "count": 0,
+                "max": 0,
+                "mean": 0.0,
+                "median": 0,
+                "min": 0,
+                "p25": 0,
+                "p75": 0
+              },
+              "overall": {
+                "count": 0,
+                "max": 0,
+                "mean": 0.0,
+                "median": 0,
+                "min": 0,
+                "p25": 0,
+                "p75": 0
+              }
+            }
+          },
+          "english": {
+            "author_source_groups": {
+              "ai_unique_groups": 0,
+              "human_unique_groups": 0,
+              "total_unique_groups": 0
+            },
+            "domain_class_balance": {},
+            "generation_method_distribution": {},
+            "label_distribution": {},
+            "length_bucket_distribution": {},
+            "license_distribution": {},
+            "single_class_confounded_domains": [],
+            "source_distribution": {},
+            "topic_domain_distribution": {},
+            "total_samples": 0,
+            "word_length_quantiles": {
+              "ai_generated": {
+                "count": 0,
+                "max": 0,
+                "mean": 0.0,
+                "median": 0,
+                "min": 0,
+                "p25": 0,
+                "p75": 0
+              },
+              "human_written": {
+                "count": 0,
+                "max": 0,
+                "mean": 0.0,
+                "median": 0,
+                "min": 0,
+                "p25": 0,
+                "p75": 0
+              },
+              "overall": {
+                "count": 0,
+                "max": 0,
+                "mean": 0.0,
+                "median": 0,
+                "min": 0,
+                "p25": 0,
+                "p75": 0
+              }
+            }
+          },
+          "mixed": {
+            "author_source_groups": {
+              "ai_unique_groups": 0,
+              "human_unique_groups": 0,
+              "total_unique_groups": 0
+            },
+            "domain_class_balance": {},
+            "generation_method_distribution": {},
+            "label_distribution": {},
+            "length_bucket_distribution": {},
+            "license_distribution": {},
+            "single_class_confounded_domains": [],
+            "source_distribution": {},
+            "topic_domain_distribution": {},
+            "total_samples": 0,
+            "word_length_quantiles": {
+              "ai_generated": {
+                "count": 0,
+                "max": 0,
+                "mean": 0.0,
+                "median": 0,
+                "min": 0,
+                "p25": 0,
+                "p75": 0
+              },
+              "human_written": {
+                "count": 0,
+                "max": 0,
+                "mean": 0.0,
+                "median": 0,
+                "min": 0,
+                "p25": 0,
+                "p75": 0
+              },
+              "overall": {
+                "count": 0,
+                "max": 0,
+                "mean": 0.0,
+                "median": 0,
+                "min": 0,
+                "p25": 0,
+                "p75": 0
+              }
+            }
+          }
+        },
+        "overall_distributions": {
+          "author_source_groups": {
+            "ai_unique_groups": 0,
+            "human_unique_groups": 0,
+            "total_unique_groups": 0
+          },
+          "domain_class_balance": {},
+          "generation_method_distribution": {},
+          "label_distribution": {},
+          "length_bucket_distribution": {},
+          "license_distribution": {},
+          "single_class_confounded_domains": [],
+          "source_distribution": {},
+          "topic_domain_distribution": {},
+          "total_samples": 0,
+          "word_length_quantiles": {
+            "ai_generated": {
+              "count": 0,
+              "max": 0,
+              "mean": 0.0,
+              "median": 0,
+              "min": 0,
+              "p25": 0,
+              "p75": 0
+            },
+            "human_written": {
+              "count": 0,
+              "max": 0,
+              "mean": 0.0,
+              "median": 0,
+              "min": 0,
+              "p25": 0,
+              "p75": 0
+            },
+            "overall": {
+              "count": 0,
+              "max": 0,
+              "mean": 0.0,
+              "median": 0,
+              "min": 0,
+              "p25": 0,
+              "p75": 0
+            }
+          }
+        },
+        "provenance_only_ai_assisted_count": 0,
+        "raw_input_count": 682,
+        "rejection_counts": {
+          "missing_provenance_fields": 682
+        }
+      }
+    },
+    "upstream_rejection_counts": {
+      "exceeds_model_text_limit": 5
+    }
+  },
+  "records_by_source": {
+    "liamdugan/raid": 1275,
+    "yaful/MAGE": 682
+  },
+  "rejected_records": 687,
+  "splits": {
+    "grouping_column": "author_group (raid_source_<source_id>)",
+    "note": "Group-stratified 70/15/15 train/validation/held_out_test splits are materialized and verified for 3-way pairwise disjointness by train_text_detector.py.",
+    "status": "deferred_to_train_text_detector"
+  },
+  "total_records": 1957,
+  "training_eligible_records": 1270,
+  "upstream_declared_language_distribution": {
+    "bangla": 0,
+    "english_selected_domains": 1957,
+    "mixed": 0
+  },
+  "valid_record_definition": "Content, upstream label, publisher-declared permissive license, lexical deduplication, and source-document/prompt grouping checks passed (ungrouped MAGE records excluded).",
+  "valid_records": 1270
+}

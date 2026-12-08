@@ -1,0 +1,172 @@
+{
+  "generated_at_utc": "2026-12-07T02:08:19.162418+00:00",
+  "engine": {
+    "tesseract_version": "5.5.5",
+    "tessdata_variant": "tessdata_best",
+    "handwriting_status": "not_configured"
+  },
+  "disclaimer": "Printed benchmarks below are measured on clean rendered digital images (9 samples total) to verify functional end-to-end recognition. Real-world low-resolution scans, camera glare, skew, and noisy photocopies will yield higher CER/WER than clean rendered samples. Do not cite these small-sample results as general real-world 90-95% accuracy claims.",
+  "category_summary": {
+    "Printed Bangla": {
+      "status": "EVALUATED_ON_SYNTHETIC_PRINTED_SAMPLES",
+      "sample_count": 3,
+      "mean_cer": 0.0,
+      "mean_wer": 0.0,
+      "mean_processing_time_ms": 217.0,
+      "empty_result_rate": 0.0
+    },
+    "Printed English": {
+      "status": "EVALUATED_ON_SYNTHETIC_PRINTED_SAMPLES",
+      "sample_count": 3,
+      "mean_cer": 0.0,
+      "mean_wer": 0.0,
+      "mean_processing_time_ms": 135.3,
+      "empty_result_rate": 0.0
+    },
+    "Mixed Bangla-English": {
+      "status": "EVALUATED_ON_SYNTHETIC_PRINTED_SAMPLES",
+      "sample_count": 3,
+      "mean_cer": 0.0191,
+      "mean_wer": 0.1111,
+      "mean_processing_time_ms": 174.0,
+      "empty_result_rate": 0.0
+    },
+    "Bangla Handwriting": {
+      "status": "NOT VERIFIED",
+      "sample_count": 0,
+      "mean_cer": null,
+      "mean_wer": null,
+      "mean_processing_time_ms": null,
+      "empty_result_rate": null,
+      "reason": "Handwriting OCR adapter (Orus-OCR-V0) is experimental and disabled by default (non-commercial license); no verified Bangla handwriting ground-truth dataset is bundled."
+    },
+    "English Handwriting": {
+      "status": "NOT VERIFIED",
+      "sample_count": 0,
+      "mean_cer": null,
+      "mean_wer": null,
+      "mean_processing_time_ms": null,
+      "empty_result_rate": null,
+      "reason": "Handwriting OCR adapter (Orus-OCR-V0) is experimental and disabled by default (non-commercial license); no verified English handwriting ground-truth dataset is bundled."
+    }
+  },
+  "samples": [
+    {
+      "sample_id": "bn_printed_01",
+      "image_path": "synthetic_rendered/bn_printed_01.png",
+      "language": "Bangla",
+      "writing_type": "printed",
+      "ground_truth": "বাংলাদেশে ডিজিটাল নিরাপত্তা এবং জালিয়াতি প্রতিরোধ অত্যন্ত গুরুত্বপূর্ণ।",
+      "model_output": "বাংলাদেশে ডিজিটাল নিরাপত্তা এবং জালিয়াতি প্রতিরোধ অত্যন্ত গুরুত্বপূর্ণ।",
+      "CER": 0.0,
+      "WER": 0.0,
+      "mean_word_confidence": 93.0,
+      "processing_time_ms": 270,
+      "empty_result": false
+    },
+    {
+      "sample_id": "bn_printed_02",
+      "image_path": "synthetic_rendered/bn_printed_02.png",
+      "language": "Bangla",
+      "writing_type": "printed",
+      "ground_truth": "বিশ্ববিদ্যালয়ের শিক্ষার্থীদের জন্য সঠিক নথি যাচাইকরণ প্রক্রিয়া প্রয়োজন।",
+      "model_output": "বিশ্ববিদ্যালয়ের শিক্ষার্থীদের জন্য সঠিক নথি যাচাইকরণ প্রক্রিয়া প্রয়োজন।",
+      "CER": 0.0,
+      "WER": 0.0,
+      "mean_word_confidence": 93.88,
+      "processing_time_ms": 168,
+      "empty_result": false
+    },
+    {
+      "sample_id": "bn_printed_03",
+      "image_path": "synthetic_rendered/bn_printed_03.png",
+      "language": "Bangla",
+      "writing_type": "printed",
+      "ground_truth": "চালান নম্বর ২০২৬ এবং মোট পরিমাণ ১২৩৪৫ টাকা নির্ধারিত হয়েছে।",
+      "model_output": "চালান নম্বর ২০২৬ এবং মোট পরিমাণ ১২৩৪৫ টাকা নির্ধারিত হয়েছে।",
+      "CER": 0.0,
+      "WER": 0.0,
+      "mean_word_confidence": 93.9,
+      "processing_time_ms": 213,
+      "empty_result": false
+    },
+    {
+      "sample_id": "en_printed_01",
+      "image_path": "synthetic_rendered/en_printed_01.png",
+      "language": "English",
+      "writing_type": "printed",
+      "ground_truth": "Digital trust platforms require transparent evidence and verifiable processing pipelines.",
+      "model_output": "Digital trust platforms require transparent evidence and verifiable processing pipelines.",
+      "CER": 0.0,
+      "WER": 0.0,
+      "mean_word_confidence": 95.6,
+      "processing_time_ms": 114,
+      "empty_result": false
+    },
+    {
+      "sample_id": "en_printed_02",
+      "image_path": "synthetic_rendered/en_printed_02.png",
+      "language": "English",
+      "writing_type": "printed",
+      "ground_truth": "Invoice reference 2026-8841 issued on December 7 for document inspection.",
+      "model_output": "Invoice reference 2026-8841 issued on December 7 for document inspection.",
+      "CER": 0.0,
+      "WER": 0.0,
+      "mean_word_confidence": 95.7,
+      "processing_time_ms": 157,
+      "empty_result": false
+    },
+    {
+      "sample_id": "en_printed_03",
+      "image_path": "synthetic_rendered/en_printed_03.png",
+      "language": "English",
+      "writing_type": "printed",
+      "ground_truth": "Missing file metadata alone must never be treated as proof of forgery.",
+      "model_output": "Missing file metadata alone must never be treated as proof of forgery.",
+      "CER": 0.0,
+      "WER": 0.0,
+      "mean_word_confidence": 95.92,
+      "processing_time_ms": 135,
+      "empty_result": false
+    },
+    {
+      "sample_id": "mixed_printed_01",
+      "image_path": "synthetic_rendered/mixed_printed_01.png",
+      "language": "Mixed",
+      "writing_type": "printed",
+      "ground_truth": "বাংলাদেশে ডিজিটাল নিরাপত্তা এবং Digital Trust পরীক্ষা ১২৩৪৫",
+      "model_output": "বাংলাদেশে ডিজিটাল নিরাপত্তা এবং Digital Trust পরীক্ষা ১২৩৪৫",
+      "CER": 0.0,
+      "WER": 0.0,
+      "mean_word_confidence": 94.88,
+      "processing_time_ms": 196,
+      "empty_result": false
+    },
+    {
+      "sample_id": "mixed_printed_02",
+      "image_path": "synthetic_rendered/mixed_printed_02.png",
+      "language": "Mixed",
+      "writing_type": "printed",
+      "ground_truth": "FastAPI এবং MongoDB ব্যবহার করে নথি সংরক্ষণ করা হয়েছে।",
+      "model_output": "FastAPl এবং MongoDB ব্যবহার করে নথি সংরক্ষণ করা হয়েছে।",
+      "CER": 0.0182,
+      "WER": 0.1111,
+      "mean_word_confidence": 89.11,
+      "processing_time_ms": 172,
+      "empty_result": false
+    },
+    {
+      "sample_id": "mixed_printed_03",
+      "image_path": "synthetic_rendered/mixed_printed_03.png",
+      "language": "Mixed",
+      "writing_type": "printed",
+      "ground_truth": "Report ID 4092 তারিখ ৭ ডিসেম্বর ২০২৬ যাচাই সম্পন্ন।",
+      "model_output": "Report ID 4092 তারিখ a ডিসেম্বর ২০২৬ যাচাই সম্পন্ন",
+      "CER": 0.0392,
+      "WER": 0.2222,
+      "mean_word_confidence": 81.78,
+      "processing_time_ms": 154,
+      "empty_result": false
+    }
+  ]
+}

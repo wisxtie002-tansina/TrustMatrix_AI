@@ -1,0 +1,41 @@
+{
+  "reviewed_at": "2026-12-07",
+  "timezone": "Asia/Dhaka",
+  "sources": [
+    {
+      "dataset": "liamdugan/raid",
+      "api_url": "https://huggingface.co/api/datasets/liamdugan/raid",
+      "http_status": 200,
+      "revision": "865cac74188466cb0c3b7574a10204007b57a459",
+      "publisher_declared_license": "mit",
+      "repository_languages": [
+        "en",
+        "cs",
+        "de"
+      ],
+      "selected_language": "english",
+      "author_ids_exposed": false,
+      "document_prompt_group_field": "source_id"
+    },
+    {
+      "dataset": "yaful/MAGE",
+      "api_url": "https://huggingface.co/api/datasets/yaful/MAGE",
+      "http_status": 200,
+      "revision": "342663f0a2b775455c023f5d36a1341ff0ec5402",
+      "publisher_declared_license": "apache-2.0",
+      "author_or_prompt_ids_exposed": false
+    },
+    {
+      "dataset": "BanglaAiDetect",
+      "api_url": "https://zenodo.org/api/records/17225481",
+      "http_status": 200,
+      "record_id": 17225481,
+      "publisher_declared_license": "cc-by-4.0",
+      "access_right": "embargoed",
+      "embargo_date": "2026-12-30",
+      "downloadable_files": 0,
+      "collected_records": 0
+    }
+  ],
+  "scope": "Observed metadata and exported schema; does not independently clear original third-party text rights or prove individual authorship."
+}

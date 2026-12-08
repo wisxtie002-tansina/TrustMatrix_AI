@@ -1,0 +1,56 @@
+{
+  "model_version": "1.0.0",
+  "architecture": "tfidf_stylometric_logreg",
+  "random_seed": 42,
+  "min_words_per_sample": 15,
+  "min_samples_per_language": 12,
+  "near_duplicate_char_4gram_jaccard_threshold": 0.85,
+  "group_column": "author_group",
+  "fallback_group_column": "source",
+  "split_ratios": {
+    "train": 0.70,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "binary_label_mapping": {
+    "human_written": 0,
+    "ai_generated": 1
+  },
+  "optional_provenance_only_labels": [
+    "ai_assisted_or_edited"
+  ],
+  "calibration": {
+    "enabled": true,
+    "method": "sigmoid",
+    "min_samples_per_class": 6
+  },
+  "language_configs": {
+    "english": {
+      "word_ngram_range": [1, 2],
+      "word_max_features": 6000,
+      "char_ngram_range": [3, 5],
+      "char_max_features": 8000,
+      "min_df": 1,
+      "logreg_c": 1.0,
+      "max_iter": 1000
+    },
+    "bangla": {
+      "word_ngram_range": [1, 2],
+      "word_max_features": 6000,
+      "char_ngram_range": [2, 5],
+      "char_max_features": 9000,
+      "min_df": 1,
+      "logreg_c": 1.0,
+      "max_iter": 1000
+    },
+    "mixed": {
+      "word_ngram_range": [1, 2],
+      "word_max_features": 7000,
+      "char_ngram_range": [3, 5],
+      "char_max_features": 9000,
+      "min_df": 1,
+      "logreg_c": 1.0,
+      "max_iter": 1000
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# Optional experimental handwriting OCR dependencies (mhabrar/Orus-OCR-V0)
+# IMPORTANT LICENSE NOTICE:
+# - Orus-OCR-V0 is released under MIT License (Non-Commercial).
+# - Upstream line detector (datalab-to/indra-ocr) uses modified OpenRAIL-M (non-commercial).
+# - For academic/research evaluation only. Do NOT install in commercial deployments
+#   and do NOT redistribute model weights.
+# Keep HANDWRITING_OCR_ENABLED=false in `.env` unless explicitly configured and verified.
+
+onnxruntime>=1.19.0
+rapidfuzz>=3.9.0

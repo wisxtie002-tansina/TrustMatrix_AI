@@ -1,0 +1,51 @@
+# Environment files (keep real secrets local only)
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Python environments and caches
+.venv/
+backend/.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node.js dependencies and builds
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+
+# Local file storage, uploads, processed copies, texts, and temporary files
+storage/
+uploads/
+processed/
+texts/
+temp/
+backend/storage/
+backend/uploads/
+
+# OCR & AI model binaries (downloaded locally via setup scripts)
+backend/models/
+*.traineddata
+*.onnx
+*.pt
+
+# Temporary, log, and OS files
+*.tmp
+*.temp
+*.part
+*.log
+.DS_Store
+
+backend/data/text_detection/collection/raw_cache/
+backend/data/text_detection/collection/curated_english_raid_training.csv
+backend/data/text_detection/collection/normalized_source_records.csv
+backend/data/text_detection/collection/mage_ungrouped_quarantine.csv
+backend/data/text_detection/collection/.curation.lock
+backend/data/text_detection/curated_real_english_candidates.csv

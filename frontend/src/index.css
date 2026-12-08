@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tm-bg: #0B0D14;
+  --color-tm-sidebar: #10121C;
+  --color-tm-card: #151827;
+  --color-tm-elevated: #1B1F30;
+  --color-tm-border: #292D40;
+  --color-tm-purple: #8B5CF6;
+  --color-tm-purple-light: #A78BFA;
+  --color-tm-text: #F5F5F7;
+  --color-tm-muted: #9CA3AF;
+}
+
+:root {
+  color-scheme: dark;
+  scrollbar-color: #292D40 #0B0D14;
+}
+
+html,
+body {
+  background-color: #0B0D14;
+  color: #F5F5F7;
+  overflow-x: clip;
+}
+
+/* Respect reduced motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Native <dialog> reset for mobile navigation drawer */
+dialog.tm-mobile-drawer {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+dialog.tm-mobile-drawer::backdrop {
+  background: rgba(5, 7, 13, 0.72);
+  backdrop-filter: blur(2px);
+}
+
+/* Responsive data table container with @container stacked card fallback */
+.tm-table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.tm-responsive-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.tm-responsive-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+@container (width < 680px) {
+  .tm-responsive-table,
+  .tm-responsive-table tbody,
+  .tm-responsive-table tr,
+  .tm-responsive-table th,
+  .tm-responsive-table td {
+    display: block;
+  }
+
+  .tm-responsive-table thead {
+    display: none;
+  }
+
+  .tm-responsive-table tbody tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid #292D40;
+    border-radius: 0.75rem;
+    background-color: #10121C;
+    padding: 0.25rem 0;
+  }
+
+  .tm-responsive-table tbody tr:last-child {
+    margin-block-end: 0;
+  }
+
+  .tm-responsive-table tbody th,
+  .tm-responsive-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.9rem;
+    border-bottom: 1px solid rgba(41, 45, 64, 0.55);
+    text-align: right;
+  }
+
+  .tm-responsive-table tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .tm-responsive-table tbody th::before,
+  .tm-responsive-table tbody td::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #9CA3AF;
+    text-align: left;
+    flex-shrink: 0;
+  }
+}
+
+/* Styled determinate horizontal <progress> bar for file uploads */
+progress.tm-progress-bar {
+  --progress-bar-radius: 9999px;
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  width: 100%;
+  height: 0.5rem;
+  border-radius: var(--progress-bar-radius);
+  background: #10121C;
+}
+
+progress.tm-progress-bar::-webkit-progress-bar {
+  background: transparent;
+}
+
+progress.tm-progress-bar::-webkit-progress-value {
+  background: #8B5CF6;
+  border-radius: var(--progress-bar-radius);
+  transition: inline-size 0.2s ease-out;
+}
+
+progress.tm-progress-bar::-moz-progress-bar {
+  background: #8B5CF6;
+  border-radius: var(--progress-bar-radius);
+  transition: inline-size 0.2s ease-out;
+}
+
+/* Accessible indeterminate <progress> spinner */
+@property --arc-start {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --arc-end {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --progress-dash-animation {
+  syntax: "*";
+  inherits: false;
+  initial-value: , progress-dash 2.4s ease-in-out infinite;
+}
+
+progress.loading-spinner:indeterminate::-webkit-progress-bar,
+progress.loading-spinner:indeterminate::-webkit-progress-value,
+progress.loading-spinner:indeterminate::-moz-progress-bar {
+  display: none;
+  background: none;
+}
+
+progress.loading-spinner:indeterminate {
+  --_from: calc(90deg + var(--arc-start, 0deg));
+  --_to: calc(90deg + var(--arc-end, 158deg));
+  --size: 20px;
+  --thickness: 2.5px;
+  --spinner-color: #8B5CF6;
+  --track-color: rgba(156, 163, 175, 0.22);
+  --spinner-duration: 1.2s;
+  --_used-spinner-duration: var(--spinner-duration);
+
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  appearance: none;
+  background: conic-gradient(
+      from var(--_from),
+      var(--spinner-color) calc(var(--_to) - var(--_from)),
+      transparent 0
+    )
+    var(--track-color);
+  animation:
+    progress-spin var(--_used-spinner-duration) linear infinite
+    var(--progress-dash-animation, );
+}
+
+@supports (background-clip: border-area) {
+  progress.loading-spinner:indeterminate {
+    background-clip: border-area;
+    border: var(--thickness) solid transparent;
+    background-origin: border-box;
+  }
+}
+
+@supports not (background-clip: border-area) {
+  progress.loading-spinner:indeterminate {
+    --clip-boundary: calc(100% - var(--thickness));
+    mask-image: radial-gradient(
+      farthest-side,
+      transparent var(--clip-boundary),
+      black var(--clip-boundary)
+    );
+    border: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  progress.loading-spinner:indeterminate {
+    forced-color-adjust: none;
+    --spinner-color: CanvasText;
+    --track-color: Canvas;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  progress.loading-spinner:indeterminate {
+    --_used-spinner-duration: 6s;
+    --progress-dash-animation: ;
+    --arc-end: 158deg;
+  }
+}
+
+@keyframes progress-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes progress-dash {
+  from {
+    --arc-start: 0deg;
+    --arc-end: 3deg;
+  }
+  50% {
+    --arc-start: 100deg;
+    --arc-end: 358deg;
+  }
+  to {
+    --arc-start: 360deg;
+    --arc-end: 363deg;
+  }
+}
+
+/* Accessible tab selection indicator (color + 3px border underline per WCAG 1.4.1) */
+.forensic-tab[aria-selected="true"] {
+  color: #A78BFA;
+}
+
+.forensic-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid #8B5CF6;
+}
