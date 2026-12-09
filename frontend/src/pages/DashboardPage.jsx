@@ -82,7 +82,7 @@ const MODULE_READINESS = [
   { name: "Bangla & English OCR Engine", phase: "Phase 5", status: "planned", statusLabel: "Phase 5" },
   { name: "PDF & DOCX Forensics", phase: "Phase 6", status: "planned", statusLabel: "Phase 6" },
   { name: "AI Text & Image Forensics", phase: "Phases 7–8", status: "planned", statusLabel: "Phases 7–8" },
-  { name: "QR & Barcode Security Engines", phase: "Phases 11–12", status: "planned", statusLabel: "Phases 11–12" },
+  { name: "QR & Barcode Security Engines", phase: "Phases 12–13", status: "connected", statusLabel: "Active" },
 ];
 
 function formatShortDate(isoString) {

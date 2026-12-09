@@ -210,6 +210,7 @@ def delete_scan(
     db["detection_results"].delete_many({"scan_id": scan_id})
     db["reports"].delete_many({"scan_id": scan_id})
     db["barcode_analyses"].delete_many({"scan_id": scan_id})
+    db["qr_analyses"].delete_many({"scan_id": scan_id})
 
     for fdoc in file_docs:
         safe_delete_stored_file(root, fdoc.get("relative_storage_path"))

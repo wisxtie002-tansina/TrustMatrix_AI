@@ -299,6 +299,24 @@ Decodes EAN-13, UPC-A and Code 128 in uploaded JPEG/PNG image scans with `zxing-
 | `GET` | `/scans/{scan_id}/barcode-analyses/{analysis_id}` | One historical analysis |
 | `GET` | `/barcode-analyses?limit=10` | Most recent analyses across scans (summary fields only) |
 
+### Phase 13 QR Code Security & Phishing Endpoints (`/api/v1`)
+
+Decodes QR Code, Micro QR Code and rMQR Code symbols in uploaded JPEG/PNG image scans with `zxing-cpp` (QR Code Model 1 could not be verified with the installed library and is not claimed). Each payload is classified (link, Wi-Fi, email, phone, SMS, location, contact, calendar, authenticator secret, crypto, EMVCo or UPI payment, text, binary) and checked **fully offline**: decoded links are never fetched, DNS-resolved or sent to reputation services. Link checks cover dangerous and app schemes, plain HTTP, raw and obfuscated IP hosts, local-network targets, user-info tricks, Punycode/IDN and mixed- or whole-script homographs, typosquats and brand names on unrelated domains (small curated brand list), shorteners, embedded redirects, double encoding and executable downloads. EMVCo payloads are parsed as TLV and their CRC-16/CCITT-FALSE is verified; UPI links are parsed. Neither check proves who receives a payment.
+
+Each code receives a **QR security indicator** (0–100, method `qr-method-1`): the highest-severity indicator plus half the second plus a quarter of the rest (high 60, medium 30, low 10, info 0), capped at 100. Bands: Low 0–29, Medium 30–59, High 60–100; unreadable or binary codes are **Inconclusive**. It is a heuristic indicator, **not a probability** of fraud, and it is separate from the Phase 11 risk score. A Low result does not mean a link is safe, and legitimate links (for example shorteners) can score Medium or High.
+
+Raw payloads are never stored: only a SHA-256, length and a display copy with Wi-Fi passwords, authenticator secrets, URL credentials/tokens and payment account numbers masked. The web UI opens an `http(s)` link only after an explicit confirmation dialog that shows the real (ASCII/Punycode) host, in a new tab with `noopener,noreferrer`.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/qr/capabilities` | Supported formats, payload types, scoring methodology, safety notice and limitations |
+| `POST` | `/scans/{scan_id}/qr-analysis` | Analyze an image scan and store the result in `qr_analyses` (an identical stored result is reused) |
+| `GET` | `/scans/{scan_id}/qr-analysis` | Latest analysis (or `null`) and the scan's analysis history |
+| `GET` | `/scans/{scan_id}/qr-analyses/{analysis_id}` | One historical analysis |
+| `GET` | `/qr-analyses?limit=10` | Most recent analyses across scans (summary fields only, `limit` 1–50) |
+
+Errors: `404` unknown scan or analysis, `400` non-image scan, invalid identifier or undecodable stored image, `422` invalid `limit`, `500` storage failure (any partial write is removed). Deleting a scan also deletes its QR analyses.
+
 ### Phase 7 বাংলা সারসংক্ষেপ (Beginner-Friendly Bangla Overview)
 
 - **AI Text Detection কী:** এটি বাংলা, ইংরেজি ও মিশ্র ভাষার লেখায় বাক্যের দৈর্ঘ্যের বৈচিত্র্য (Sentence Length CV ও Burstiness), শব্দভাণ্ডারের বৈচিত্র্য (MATTR), পুনরাবৃত্তি (Duplicate n-grams), এবং অক্ষরের গঠন (Character n-grams) বিশ্লেষণ করে সম্ভাব্য ভাষাগত সংকেত ও মডেলের ফিচার অবদান দেখায়।

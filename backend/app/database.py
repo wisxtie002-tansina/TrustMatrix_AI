@@ -110,6 +110,25 @@ def initialize_collections_and_indexes(db: Database) -> None:
     )
 
     db["qr_analyses"].create_index([("scan_id", ASCENDING)], name="idx_qr_analyses_scan_id")
+    # Phase 13 QR analyses: unique ids, duplicate-result prevention and history ordering.
+    # Partial filters make the unique indexes ignore any document without these fields.
+    db["qr_analyses"].create_index(
+        [("analysis_id", ASCENDING)],
+        unique=True,
+        partialFilterExpression={"analysis_id": {"$type": "string"}},
+        name="idx_qr_analyses_analysis_id_unique",
+    )
+    db["qr_analyses"].create_index(
+        [("scan_id", ASCENDING), ("result_fingerprint", ASCENDING)],
+        unique=True,
+        partialFilterExpression={"result_fingerprint": {"$type": "string"}},
+        name="idx_qr_analyses_scan_fingerprint_unique",
+    )
+    db["qr_analyses"].create_index(
+        [("scan_id", ASCENDING), ("created_at", DESCENDING)],
+        name="idx_qr_analyses_scan_created_desc",
+    )
+    db["qr_analyses"].create_index([("created_at", DESCENDING)], name="idx_qr_analyses_created_desc")
     db["barcode_analyses"].create_index(
         [("scan_id", ASCENDING)], name="idx_barcode_analyses_scan_id"
     )

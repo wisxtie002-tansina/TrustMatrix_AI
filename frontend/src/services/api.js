@@ -691,3 +691,52 @@ export async function getRecentBarcodeAnalyses(limit = 10) {
   const safeLimit = Math.min(Math.max(Number(limit) || 10, 1), 50);
   return apiRequest(`/api/v1/barcode-analyses?limit=${safeLimit}`);
 }
+
+/**
+ * Phase 13: supported QR formats, payload types, scoring methodology and safety notices.
+ */
+export async function getQrCapabilities() {
+  return apiRequest("/api/v1/qr/capabilities");
+}
+
+/**
+ * Phase 13: decode QR codes in an uploaded image scan and assess them offline (reuses an identical stored result).
+ * Decoded links are never fetched or resolved by the server.
+ */
+export async function runQrAnalysis(scanId) {
+  if (!scanId) {
+    throw new Error("A valid scan ID is required to analyze QR codes.");
+  }
+  return apiRequest(`/api/v1/scans/${encodeURIComponent(scanId)}/qr-analysis`, {
+    method: "POST",
+    timeoutMs: 60000,
+  });
+}
+
+/**
+ * Phase 13: latest QR analysis for a scan (or null) and the scan's analysis history.
+ */
+export async function getQrAnalysis(scanId) {
+  if (!scanId) {
+    throw new Error("A valid scan ID is required.");
+  }
+  return apiRequest(`/api/v1/scans/${encodeURIComponent(scanId)}/qr-analysis`);
+}
+
+/**
+ * Phase 13: one historical QR analysis.
+ */
+export async function getQrAnalysisById(scanId, analysisId) {
+  if (!scanId || !analysisId) {
+    throw new Error("Valid scan ID and analysis ID are required.");
+  }
+  return apiRequest(`/api/v1/scans/${encodeURIComponent(scanId)}/qr-analyses/${encodeURIComponent(analysisId)}`);
+}
+
+/**
+ * Phase 13: most recent QR analyses across scans.
+ */
+export async function getRecentQrAnalyses(limit = 10) {
+  const safeLimit = Math.min(Math.max(Number(limit) || 10, 1), 50);
+  return apiRequest(`/api/v1/qr-analyses?limit=${safeLimit}`);
+}

@@ -23,6 +23,7 @@ import {
 const IntelligenceReportPanel = lazy(() => import("../components/IntelligenceReportPanel.jsx"));
 const RiskAssessmentPanel = lazy(() => import("../components/RiskAssessmentPanel.jsx"));
 const BarcodeAnalysisPanel = lazy(() => import("../components/BarcodeAnalysisPanel.jsx"));
+const QrAnalysisPanel = lazy(() => import("../components/QrAnalysisPanel.jsx"));
 
 function formatFullTimestamp(isoString) {
   if (!isoString) return "—";
@@ -326,6 +327,12 @@ export default function ScanDetailPage() {
             {scan.input_type === "image" && (
               <Suspense fallback={<LoadingState message="Loading barcode analysis..." />}>
                 <BarcodeAnalysisPanel key={`barcode-${scan.scan_id}`} scanId={scan.scan_id} />
+              </Suspense>
+            )}
+
+            {scan.input_type === "image" && (
+              <Suspense fallback={<LoadingState message="Loading QR analysis..." />}>
+                <QrAnalysisPanel key={`qr-${scan.scan_id}`} scanId={scan.scan_id} />
               </Suspense>
             )}
 

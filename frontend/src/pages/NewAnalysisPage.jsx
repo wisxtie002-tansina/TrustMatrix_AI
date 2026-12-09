@@ -55,8 +55,8 @@ const ANALYSIS_OPTIONS = [
       "Safely decode QR payloads without opening links automatically, checking URLs for phishing patterns, lookalike domains, and IP hosts.",
     path: "/tools/qr",
     icon: QrCode,
-    phase: "Phase 11",
-    status: "planned",
+    phase: "Active (Phase 13)",
+    status: "connected",
   },
   {
     title: "Barcode Scan",
@@ -64,8 +64,8 @@ const ANALYSIS_OPTIONS = [
       "Decode EAN-13, UPC-A, and Code 128 barcodes, verify check digits, and query public product catalogs with clear authenticity caveats.",
     path: "/tools/barcode",
     icon: ScanBarcode,
-    phase: "Phase 12",
-    status: "planned",
+    phase: "Active (Phase 12)",
+    status: "connected",
   },
 ];
 
