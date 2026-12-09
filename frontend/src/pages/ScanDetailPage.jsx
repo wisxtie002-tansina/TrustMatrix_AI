@@ -22,6 +22,7 @@ import {
 // Loaded on demand to keep the main bundle below Vite's chunk-size warning threshold.
 const IntelligenceReportPanel = lazy(() => import("../components/IntelligenceReportPanel.jsx"));
 const RiskAssessmentPanel = lazy(() => import("../components/RiskAssessmentPanel.jsx"));
+const BarcodeAnalysisPanel = lazy(() => import("../components/BarcodeAnalysisPanel.jsx"));
 
 function formatFullTimestamp(isoString) {
   if (!isoString) return "—";
@@ -320,6 +321,12 @@ export default function ScanDetailPage() {
                 scanId={scan.scan_id}
                 filename={scan.original_filename || "image"}
               />
+            )}
+
+            {scan.input_type === "image" && (
+              <Suspense fallback={<LoadingState message="Loading barcode analysis..." />}>
+                <BarcodeAnalysisPanel key={`barcode-${scan.scan_id}`} scanId={scan.scan_id} />
+              </Suspense>
             )}
 
             {["text", "document", "image"].includes(scan.input_type) && (

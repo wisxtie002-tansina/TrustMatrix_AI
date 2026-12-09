@@ -641,3 +641,53 @@ export async function getRiskAssessmentById(scanId, assessmentId) {
     )}`
   );
 }
+
+/**
+ * Phase 12: supported barcode formats, decoder version and catalog status.
+ */
+export async function getBarcodeCapabilities() {
+  return apiRequest("/api/v1/barcode/capabilities");
+}
+
+/**
+ * Phase 12: decode, validate and look up barcodes in an uploaded image scan (reuses an identical stored result).
+ */
+export async function runBarcodeAnalysis(scanId) {
+  if (!scanId) {
+    throw new Error("A valid scan ID is required to analyze barcodes.");
+  }
+  return apiRequest(`/api/v1/scans/${encodeURIComponent(scanId)}/barcode-analysis`, {
+    method: "POST",
+    timeoutMs: 60000,
+  });
+}
+
+/**
+ * Phase 12: latest barcode analysis for a scan (or null) and the scan's analysis history.
+ */
+export async function getBarcodeAnalysis(scanId) {
+  if (!scanId) {
+    throw new Error("A valid scan ID is required.");
+  }
+  return apiRequest(`/api/v1/scans/${encodeURIComponent(scanId)}/barcode-analysis`);
+}
+
+/**
+ * Phase 12: one historical barcode analysis.
+ */
+export async function getBarcodeAnalysisById(scanId, analysisId) {
+  if (!scanId || !analysisId) {
+    throw new Error("Valid scan ID and analysis ID are required.");
+  }
+  return apiRequest(
+    `/api/v1/scans/${encodeURIComponent(scanId)}/barcode-analyses/${encodeURIComponent(analysisId)}`
+  );
+}
+
+/**
+ * Phase 12: most recent barcode analyses across scans.
+ */
+export async function getRecentBarcodeAnalyses(limit = 10) {
+  const safeLimit = Math.min(Math.max(Number(limit) || 10, 1), 50);
+  return apiRequest(`/api/v1/barcode-analyses?limit=${safeLimit}`);
+}

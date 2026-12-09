@@ -60,6 +60,10 @@ class Settings(BaseSettings):
     knowledge_max_source_size_mb: int = 20
     knowledge_search_max_top_k: int = 20
 
+    # Phase 12 Barcode Intelligence: optional public product catalog lookup (Open Food Facts)
+    barcode_catalog_enabled: bool = True
+    barcode_catalog_timeout_seconds: float = 4.0
+
     model_config = SettingsConfigDict(
         env_file=str(ENV_FILE_PATH),
         env_file_encoding="utf-8",
@@ -158,6 +162,14 @@ class Settings(BaseSettings):
         """Bound the maximum number of retrieved chunks per search."""
         if value < 1 or value > 100:
             raise ValueError("KNOWLEDGE_SEARCH_MAX_TOP_K must be between 1 and 100.")
+        return value
+
+    @field_validator("barcode_catalog_timeout_seconds")
+    @classmethod
+    def validate_barcode_catalog_timeout(cls, value: float) -> float:
+        """Keep catalog lookups short so an unresponsive catalog cannot stall an analysis."""
+        if value <= 0 or value > 15:
+            raise ValueError("BARCODE_CATALOG_TIMEOUT_SECONDS must be greater than 0 and at most 15.")
         return value
 
     @field_validator("pdf_max_pages")

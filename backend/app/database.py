@@ -113,6 +113,27 @@ def initialize_collections_and_indexes(db: Database) -> None:
     db["barcode_analyses"].create_index(
         [("scan_id", ASCENDING)], name="idx_barcode_analyses_scan_id"
     )
+    # Phase 12 barcode analyses: unique ids, duplicate-result prevention and history ordering.
+    # Partial filters make the unique indexes ignore any document without these fields.
+    db["barcode_analyses"].create_index(
+        [("analysis_id", ASCENDING)],
+        unique=True,
+        partialFilterExpression={"analysis_id": {"$type": "string"}},
+        name="idx_barcode_analyses_analysis_id_unique",
+    )
+    db["barcode_analyses"].create_index(
+        [("scan_id", ASCENDING), ("result_fingerprint", ASCENDING)],
+        unique=True,
+        partialFilterExpression={"result_fingerprint": {"$type": "string"}},
+        name="idx_barcode_analyses_scan_fingerprint_unique",
+    )
+    db["barcode_analyses"].create_index(
+        [("scan_id", ASCENDING), ("created_at", DESCENDING)],
+        name="idx_barcode_analyses_scan_created_desc",
+    )
+    db["barcode_analyses"].create_index(
+        [("created_at", DESCENDING)], name="idx_barcode_analyses_created_desc"
+    )
 
     db["reports"].create_index([("scan_id", ASCENDING)], name="idx_reports_scan_id")
     db["reports"].create_index(

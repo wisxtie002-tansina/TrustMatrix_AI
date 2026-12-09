@@ -287,6 +287,18 @@ When the backend server is running:
 | `GET` | `/scans/{scan_id}/text-detection` | Read the latest detection run and historical run list (`not_started` when no run exists yet) |
 | `GET` | `/scans/{scan_id}/text-detection/{detection_run_id}` | Read a specific historical detection run |
 
+### Phase 12 Barcode Intelligence Endpoints (`/api/v1`)
+
+Decodes EAN-13, UPC-A and Code 128 in uploaded JPEG/PNG image scans with `zxing-cpp`, recomputes GS1 check digits independently, and looks up checksum-valid EAN-13/UPC-A numbers in Open Food Facts (community data; a listing never proves authenticity). Optional settings: `BARCODE_CATALOG_ENABLED` (default `true`) and `BARCODE_CATALOG_TIMEOUT_SECONDS` (default `4`, max `15`).
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/barcode/capabilities` | Supported formats, decoder version, catalog source/status and limitations |
+| `POST` | `/scans/{scan_id}/barcode-analysis` | Analyze an image scan and store the result in `barcode_analyses` (an identical stored result is reused) |
+| `GET` | `/scans/{scan_id}/barcode-analysis` | Latest analysis (or `null`) and the scan's analysis history |
+| `GET` | `/scans/{scan_id}/barcode-analyses/{analysis_id}` | One historical analysis |
+| `GET` | `/barcode-analyses?limit=10` | Most recent analyses across scans (summary fields only) |
+
 ### Phase 7 বাংলা সারসংক্ষেপ (Beginner-Friendly Bangla Overview)
 
 - **AI Text Detection কী:** এটি বাংলা, ইংরেজি ও মিশ্র ভাষার লেখায় বাক্যের দৈর্ঘ্যের বৈচিত্র্য (Sentence Length CV ও Burstiness), শব্দভাণ্ডারের বৈচিত্র্য (MATTR), পুনরাবৃত্তি (Duplicate n-grams), এবং অক্ষরের গঠন (Character n-grams) বিশ্লেষণ করে সম্ভাব্য ভাষাগত সংকেত ও মডেলের ফিচার অবদান দেখায়।
