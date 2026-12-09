@@ -604,3 +604,40 @@ export async function getIntelligenceReportById(scanId, reportId) {
     )}`
   );
 }
+
+/**
+ * Phase 11: latest risk assessment (or null), assessment history and whether it reflects the latest report.
+ */
+export async function getRiskAssessment(scanId) {
+  if (!scanId) {
+    throw new Error("A valid scan ID is required.");
+  }
+  return apiRequest(`/api/v1/scans/${encodeURIComponent(scanId)}/risk-assessment`);
+}
+
+/**
+ * Phase 11: generate (or reuse an identical) deterministic risk assessment from the current intelligence report.
+ */
+export async function generateRiskAssessment(scanId) {
+  if (!scanId) {
+    throw new Error("A valid scan ID is required to generate a risk assessment.");
+  }
+  return apiRequest(`/api/v1/scans/${encodeURIComponent(scanId)}/risk-assessment`, {
+    method: "POST",
+    timeoutMs: 60000,
+  });
+}
+
+/**
+ * Phase 11: retrieve one historical risk assessment.
+ */
+export async function getRiskAssessmentById(scanId, assessmentId) {
+  if (!scanId || !assessmentId) {
+    throw new Error("Valid scan ID and assessment ID are required.");
+  }
+  return apiRequest(
+    `/api/v1/scans/${encodeURIComponent(scanId)}/risk-assessments/${encodeURIComponent(
+      assessmentId
+    )}`
+  );
+}

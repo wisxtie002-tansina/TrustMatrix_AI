@@ -1,11 +1,10 @@
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, FileQuestion, RefreshCw } from "lucide-react";
 import EmptyState from "../components/EmptyState.jsx";
 import ErrorMessage from "../components/ErrorMessage.jsx";
 import ForensicsSummary from "../components/ForensicsSummary.jsx";
 import ImageForensicsSummary from "../components/ImageForensicsSummary.jsx";
-import IntelligenceReportPanel from "../components/IntelligenceReportPanel.jsx";
 import LoadingState from "../components/LoadingState.jsx";
 import OCRViewer from "../components/OCRViewer.jsx";
 import PageHeader from "../components/PageHeader.jsx";
@@ -19,6 +18,10 @@ import {
   getScanFiles,
   getScanPreviewUrl,
 } from "../services/api.js";
+
+// Loaded on demand to keep the main bundle below Vite's chunk-size warning threshold.
+const IntelligenceReportPanel = lazy(() => import("../components/IntelligenceReportPanel.jsx"));
+const RiskAssessmentPanel = lazy(() => import("../components/RiskAssessmentPanel.jsx"));
 
 function formatFullTimestamp(isoString) {
   if (!isoString) return "—";
@@ -41,6 +44,7 @@ export default function ScanDetailPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [error, setError] = useState(null);
+  const [intelligenceRefresh, setIntelligenceRefresh] = useState(0);
 
   const loadScanDetail = useCallback(async () => {
     setIsLoading(true);
@@ -327,10 +331,22 @@ export default function ScanDetailPage() {
             )}
 
             {["text", "document", "image"].includes(scan.input_type) && (
-              <IntelligenceReportPanel
-                key={`intelligence-${scan.scan_id}`}
-                scanId={scan.scan_id}
-              />
+              <Suspense fallback={<LoadingState message="Loading intelligence report..." />}>
+                <IntelligenceReportPanel
+                  key={`intelligence-${scan.scan_id}-${intelligenceRefresh}`}
+                  scanId={scan.scan_id}
+                />
+              </Suspense>
+            )}
+
+            {["text", "document", "image"].includes(scan.input_type) && (
+              <Suspense fallback={<LoadingState message="Loading risk assessment..." />}>
+                <RiskAssessmentPanel
+                  key={`risk-${scan.scan_id}`}
+                  scanId={scan.scan_id}
+                  onReportGenerated={() => setIntelligenceRefresh((n) => n + 1)}
+                />
+              </Suspense>
             )}
           </>
         )

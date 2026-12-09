@@ -129,6 +129,13 @@ def initialize_collections_and_indexes(db: Database) -> None:
         partialFilterExpression={"report_type": "unified_intelligence"},
         name="idx_reports_scan_fingerprint_unique",
     )
+    # Phase 11 risk assessments (stored as report_type "risk_assessment"): one per source report + methodology
+    db["reports"].create_index(
+        [("scan_id", ASCENDING), ("source_report_id", ASCENDING), ("methodology_version", ASCENDING)],
+        unique=True,
+        partialFilterExpression={"report_type": "risk_assessment"},
+        name="idx_reports_risk_source_method_unique",
+    )
 
     # Phase 9 knowledge base (trusted reference documents; never user scan uploads)
     db["knowledge_sources"].create_index(

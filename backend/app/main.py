@@ -19,6 +19,7 @@ from app.routes.image_forensics import router as image_forensics_router
 from app.routes.intelligence import router as intelligence_router
 from app.routes.knowledge import router as knowledge_router
 from app.routes.ocr import router as ocr_router
+from app.routes.risk import router as risk_router
 from app.routes.scans import router as scans_router
 from app.routes.text_detection import router as text_detection_router
 from app.services.file_processing import ensure_storage_directories
@@ -129,3 +130,4 @@ app.include_router(image_forensics_router)
 app.include_router(knowledge_router)
 app.include_router(text_detection_router)
 app.include_router(intelligence_router)
+app.include_router(risk_router)
