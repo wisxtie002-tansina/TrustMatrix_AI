@@ -21,6 +21,7 @@ from app.routes.knowledge import router as knowledge_router
 from app.routes.ocr import router as ocr_router
 from app.routes.risk import router as risk_router
 from app.routes.barcode import router as barcode_router
+from app.routes.overview import router as overview_router
 from app.routes.qr import router as qr_router
 from app.routes.scans import router as scans_router
 from app.routes.text_detection import router as text_detection_router
@@ -135,3 +136,4 @@ app.include_router(intelligence_router)
 app.include_router(risk_router)
 app.include_router(barcode_router)
 app.include_router(qr_router)
+app.include_router(overview_router)

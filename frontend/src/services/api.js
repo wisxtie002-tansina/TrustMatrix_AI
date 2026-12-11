@@ -740,3 +740,21 @@ export async function getRecentQrAnalyses(limit = 10) {
   const safeLimit = Math.min(Math.max(Number(limit) || 10, 1), 50);
   return apiRequest(`/api/v1/qr-analyses?limit=${safeLimit}`);
 }
+
+/**
+ * Phase 14: unified dashboard statistics (stored results only; risk levels from Phase 11 assessments).
+ */
+export async function getDashboardOverview(recentLimit = 8) {
+  const safeLimit = Math.min(Math.max(Number(recentLimit) || 8, 1), 25);
+  return apiRequest(`/api/v1/dashboard/overview?recent_limit=${safeLimit}`);
+}
+
+/**
+ * Phase 14: read-only unified overview of every analysis module for one scan.
+ */
+export async function getScanOverview(scanId) {
+  if (!scanId) {
+    throw new Error("A valid scan ID is required.");
+  }
+  return apiRequest(`/api/v1/scans/${encodeURIComponent(scanId)}/overview`);
+}

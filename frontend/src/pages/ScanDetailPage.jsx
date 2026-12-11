@@ -24,6 +24,7 @@ const IntelligenceReportPanel = lazy(() => import("../components/IntelligenceRep
 const RiskAssessmentPanel = lazy(() => import("../components/RiskAssessmentPanel.jsx"));
 const BarcodeAnalysisPanel = lazy(() => import("../components/BarcodeAnalysisPanel.jsx"));
 const QrAnalysisPanel = lazy(() => import("../components/QrAnalysisPanel.jsx"));
+const UnifiedScanOverview = lazy(() => import("../components/UnifiedScanOverview.jsx"));
 
 function formatFullTimestamp(isoString) {
   if (!isoString) return "—";
@@ -299,6 +300,10 @@ export default function ScanDetailPage() {
                 )}
               </SectionCard>
             )}
+
+            <Suspense fallback={<LoadingState message="Loading unified overview..." />}>
+              <UnifiedScanOverview key={`overview-${scan.scan_id}-${intelligenceRefresh}`} scanId={scan.scan_id} />
+            </Suspense>
 
             {(scan.input_type === "document" || scan.input_type === "image") && (
               <OCRViewer
