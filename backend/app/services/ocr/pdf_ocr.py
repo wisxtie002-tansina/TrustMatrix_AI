@@ -31,7 +31,9 @@ def _compute_safe_dpi(page_rect: pymupdf.Rect, requested_dpi: int) -> int:
     if projected_px <= MAX_RENDER_DIMENSION_PX:
         return requested_dpi
     safe_dpi = int((MAX_RENDER_DIMENSION_PX * 72.0) / max_pts)
-    return max(72, safe_dpi)
+    if safe_dpi < 1:
+        raise OCRInputError("PDF page dimensions exceed safe rendering limits.")
+    return safe_dpi
 
 
 def process_pdf_file(

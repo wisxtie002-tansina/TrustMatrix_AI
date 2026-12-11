@@ -12,6 +12,7 @@ import uuid
 from PIL import Image, UnidentifiedImageError
 from pymongo import ASCENDING, DESCENDING
 from pymongo.database import Database
+from pymongo.errors import PyMongoError
 
 from app.config import Settings, get_settings
 from app.services.file_processing import (
@@ -613,6 +614,8 @@ def execute_image_forensics(
                 scan_id,
                 type(mark_exc).__name__,
             )
+        if isinstance(exc, PyMongoError):
+            raise  # Preserve the shared API's 503 database-unavailable response.
         raise ImageForensicsProcessingError(err_msg) from exc
 
     # Run is fully committed; the remaining steps are read-only response assembly.

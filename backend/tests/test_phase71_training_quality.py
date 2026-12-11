@@ -9,7 +9,6 @@ import pytest
 from app.services.text_detection import data_quality
 from app.services.text_detection.calibration import fit_optional_calibrator
 from scripts.train_text_detector import (
-    REQUIRED_CSV_COLUMNS,
     load_and_validate_dataset,
     split_by_group_stratified,
 )

@@ -14,10 +14,12 @@ from docx.oxml.text.paragraph import CT_P
 from docx.table import Table
 from docx.text.paragraph import Paragraph
 import pymupdf
-from pymongo import ASCENDING, DESCENDING
+from pymongo import DESCENDING
 from pymongo.database import Database
 
 from app.config import Settings, get_settings
+from app.services.run_persistence import persist_run
+from app.services.ocr.ocr_service import get_stored_ocr_pages
 from app.services.file_processing import compute_sha256_bytes, resolve_safe_storage_path
 from app.services.text_detection.calibration import (
     build_calibration_details,
@@ -198,11 +200,7 @@ def resolve_scan_text_for_detection(
         }
 
     # 2. Document (PDF/DOCX) or Image scan: inspect stored `ocr_results` first when appropriate
-    ocr_pages = list(
-        db["ocr_results"]
-        .find({"scan_id": scan_id}, PROJECTION_NO_ID)
-        .sort("page_number", ASCENDING)
-    )
+    ocr_pages = get_stored_ocr_pages(db, scan_id, scan)
 
     if text_source == "ocr_results" or (text_source == "auto" and len(ocr_pages) > 0):
         if not ocr_pages:
@@ -838,71 +836,76 @@ def execute_scan_text_detection(
         created_at=created_at,
     )
     evidence_ids = [ev["evidence_id"] for ev in evidence_records]
-    if evidence_records:
-        db["evidence"].insert_many(evidence_records)
-        for ev in evidence_records:
-            ev.pop("_id", None)
+    with persist_run(
+        db, scan_id=scan_id, run_id=detection_run_id,
+        collections=("evidence", "detection_results"),
+        status_field="text_detection_status", error_field="text_detection_error",
+    ):
+        if evidence_records:
+            db["evidence"].insert_many(evidence_records)
+            for ev in evidence_records:
+                ev.pop("_id", None)
 
-    run_record = {
-        "detection_run_id": detection_run_id,
-        "run_id": detection_run_id,
-        "scan_id": scan_id,
-        "module": TEXT_DETECTION_MODULE_NAME,
-        "detection_status": "completed",
-        "engine_version": TEXT_DETECTION_ENGINE_VERSION,
-        "text_source": resolved["resolved_source"],
-        "selected_ocr_pages": resolved["selected_ocr_pages"],
-        "source_sha256": resolved["source_sha256"],
-        "model_name": analyzed["model_name"],
-        "model_version": analyzed["model_version"],
-        "dataset_version": analyzed.get("dataset_version"),
-        "artifact_sha256": analyzed.get("artifact_sha256"),
-        "language": analyzed["language"],
-        "language_distribution": analyzed["language_distribution"],
-        "overall_classification": analyzed["overall_classification"],
-        "raw_model_score": analyzed["raw_model_score"],
-        "calibrated_probability": analyzed["calibrated_probability"],
-        "is_calibrated": analyzed["is_calibrated"],
-        "confidence_band": analyzed["confidence_band"],
-        "confidence_note": analyzed["confidence_note"],
-        "calibration_details": analyzed.get("calibration_details"),
-        "rule_based_indicators": analyzed["rule_based_indicators"],
-        "segment_results": analyzed["segment_results"],
-        "segment_summary": analyzed["segment_summary"],
-        "linguistic_features": analyzed["linguistic_features"],
-        "explanations": analyzed["explanations"],
-        "limitations": analyzed["limitations"],
-        "warnings": all_warnings,
-        "evaluation_status": analyzed["evaluation_status"],
-        "model_training_status": analyzed["model_training_status"],
-        "evidence_count": len(evidence_records),
-        "evidence_ids": evidence_ids,
-        "inference_latency_ms": analyzed.get("inference_latency_ms"),
-        "processing_time_ms": analyzed["processing_time_ms"],
-        "created_at": created_at,
-    }
-    db["detection_results"].insert_one(run_record)
-    run_record.pop("_id", None)
+        run_record = {
+            "detection_run_id": detection_run_id,
+            "run_id": detection_run_id,
+            "scan_id": scan_id,
+            "module": TEXT_DETECTION_MODULE_NAME,
+            "detection_status": "completed",
+            "engine_version": TEXT_DETECTION_ENGINE_VERSION,
+            "text_source": resolved["resolved_source"],
+            "selected_ocr_pages": resolved["selected_ocr_pages"],
+            "source_sha256": resolved["source_sha256"],
+            "model_name": analyzed["model_name"],
+            "model_version": analyzed["model_version"],
+            "dataset_version": analyzed.get("dataset_version"),
+            "artifact_sha256": analyzed.get("artifact_sha256"),
+            "language": analyzed["language"],
+            "language_distribution": analyzed["language_distribution"],
+            "overall_classification": analyzed["overall_classification"],
+            "raw_model_score": analyzed["raw_model_score"],
+            "calibrated_probability": analyzed["calibrated_probability"],
+            "is_calibrated": analyzed["is_calibrated"],
+            "confidence_band": analyzed["confidence_band"],
+            "confidence_note": analyzed["confidence_note"],
+            "calibration_details": analyzed.get("calibration_details"),
+            "rule_based_indicators": analyzed["rule_based_indicators"],
+            "segment_results": analyzed["segment_results"],
+            "segment_summary": analyzed["segment_summary"],
+            "linguistic_features": analyzed["linguistic_features"],
+            "explanations": analyzed["explanations"],
+            "limitations": analyzed["limitations"],
+            "warnings": all_warnings,
+            "evaluation_status": analyzed["evaluation_status"],
+            "model_training_status": analyzed["model_training_status"],
+            "evidence_count": len(evidence_records),
+            "evidence_ids": evidence_ids,
+            "inference_latency_ms": analyzed.get("inference_latency_ms"),
+            "processing_time_ms": analyzed["processing_time_ms"],
+            "created_at": created_at,
+        }
+        db["detection_results"].insert_one(run_record)
+        run_record.pop("_id", None)
 
-    logger.info(
-        "Completed AI text detection run=%s scan=%s lang=%s status=%s eval=%s version=%s time_ms=%s",
-        detection_run_id,
-        scan_id,
-        analyzed["language"],
-        analyzed["overall_classification"],
-        analyzed["evaluation_status"],
-        analyzed["model_version"] or "none",
-        analyzed["processing_time_ms"],
-    )
+        logger.info(
+            "Completed AI text detection run=%s scan=%s lang=%s status=%s eval=%s version=%s time_ms=%s",
+            detection_run_id,
+            scan_id,
+            analyzed["language"],
+            analyzed["overall_classification"],
+            analyzed["evaluation_status"],
+            analyzed["model_version"] or "none",
+            analyzed["processing_time_ms"],
+        )
 
-    _mark_scan_text_detection_state(
-        db,
-        scan_id,
-        detection_status="completed",
-        detection_run_id=detection_run_id,
-        detection_error=None,
-        completed=True,
-    )
+        _mark_scan_text_detection_state(
+            db,
+            scan_id,
+            detection_status="completed",
+            detection_run_id=detection_run_id,
+            detection_error=None,
+            completed=True,
+        )
 
     previous_runs = _list_historical_detection_runs(db, scan_id)
     return _assemble_detection_response(

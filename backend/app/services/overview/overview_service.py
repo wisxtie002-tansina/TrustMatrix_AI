@@ -21,8 +21,6 @@ from pymongo import DESCENDING
 from pymongo.database import Database
 
 from app.services.barcode.barcode_service import COLLECTION as BARCODE_COLLECTION
-from app.services.forensics.forensics_service import SUPPORTED_FORENSICS_EXTENSIONS
-from app.services.image_forensics.image_forensics_service import SUPPORTED_IMAGE_FORENSICS_EXTENSIONS
 from app.services.intelligence import REPORT_TYPE as INTELLIGENCE_REPORT_TYPE
 from app.services.intelligence.normalizer import (
     DOCUMENT_MODULE,

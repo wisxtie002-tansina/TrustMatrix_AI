@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from app.config import PROJECT_ROOT, Settings, get_settings
+from app.config import PROJECT_ROOT, Settings
 from app.services.image_forensics.evidence_builder import build_image_evidence
 
 DEFAULT_IMAGE_MODEL_DIR = PROJECT_ROOT / "backend" / "models" / "image_forensics"
@@ -62,7 +62,6 @@ def _sha256_file(path: Path) -> str:
 
 def get_pretrained_model_status(settings: Settings | None = None) -> dict[str, Any]:
     """Return transparent runtime, license, and SHA-256 verification status for pretrained image models."""
-    cfg = settings if settings is not None else get_settings()
     try:
         import onnxruntime
 

@@ -8,6 +8,7 @@ import uuid
 
 from pymongo import ASCENDING, DESCENDING
 from pymongo.database import Database
+from pymongo.errors import PyMongoError
 
 from app.config import Settings, get_settings
 from app.services.run_persistence import persist_run
@@ -224,6 +225,15 @@ def execute_document_forensics(
             forensics_error=str(exc),
             completed=False,
         )
+        raise
+    except PyMongoError:
+        try:
+            _mark_scan_forensics_state(
+                db, scan_id, forensics_status="failed",
+                forensics_error="Database service is temporarily unavailable. Please retry.",
+            )
+        except PyMongoError:
+            pass  # A continuing outage must not replace the original database error.
         raise
     except Exception as exc:
         _mark_scan_forensics_state(

@@ -59,7 +59,7 @@ TrustMatrix AI strictly labels each extraction method so forensic reviewers alwa
   - `< 60`: **Low OCR confidence** (with explicit user warnings and low-quality line list)
 - **MongoDB Storage (`trustmatrix.ocr_results`):**
   - Stores one document per page/logical unit (`ocr_id`, `scan_id`, `ocr_run_id`, `page_number`, `extraction_method`, `engine`, `language_detected`, `extracted_text`, `word_count`, `mean_word_confidence`, `blocks` capped at `1500`/page, `processing_time_ms`, `warnings`, `created_at`).
-  - Retrying OCR on the same `scan_id` replaces prior `ocr_results` documents for that scan to prevent duplicate records.
+  - Retrying OCR stages a new run, then publishes it through `scans.ocr_latest_run_id` only after every page is saved. Readers ignore incomplete staged pages. Failed persistence preserves prior results; successful publication cleans up the previous run on a best-effort basis. Legacy records without a run pointer remain readable.
   - Updates `scans.ocr_status` (`not_started` / `processing` / `completed` / `partial` / `failed`), `ocr_completed_at`, and `ocr_error` while leaving overall AI analysis `scans.status` as `queued`.
 
 ---

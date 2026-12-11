@@ -38,8 +38,9 @@ from app.services.text_detection.classifier import (  # noqa: E402
     SUPPORTED_MODEL_LANGUAGES,
     predict_with_bundle,
 )
-from app.services.text_detection.data_quality import (classify_length_bucket,
-    deduplicate_and_filter_conflicts, verify_split_disjointness)  # noqa: E402
+from app.services.text_detection.data_quality import (  # noqa: E402
+    classify_length_bucket, deduplicate_and_filter_conflicts, verify_split_disjointness,
+)
 from app.services.text_detection.model_provider import (  # noqa: E402
     EVALUATION_FILENAME,
     LocalJoblibModelProvider,

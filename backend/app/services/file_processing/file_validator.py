@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from io import BytesIO
 from pathlib import PurePosixPath
 import shutil
-import xml.etree.ElementTree as ET
 import zipfile
 
+from lxml import etree
 from PIL import Image, UnidentifiedImageError
 
 from app.schemas.scan import InputType
@@ -193,15 +193,15 @@ def _validate_image_bytes(data: bytes, expected_ext: str) -> str:
 
 def _validate_safe_xml(xml_bytes: bytes, label: str) -> None:
     """Reject DTD entity expansion attacks and malformed XML in DOCX files."""
-    upper_sample = xml_bytes[:4096].upper()
-    if b"<!ENTITY" in upper_sample or b"<!DOCTYPE" in upper_sample:
-        raise FileValidationError(
-            f"DOCX rejected: unsafe XML DOCTYPE/ENTITY declaration in {label}.",
-            status_code=400,
-        )
     try:
-        ET.fromstring(xml_bytes)
-    except ET.ParseError as exc:
+        parser = etree.XMLParser(resolve_entities=False, load_dtd=False, no_network=True)
+        root = etree.fromstring(xml_bytes, parser=parser)
+        if root.getroottree().docinfo.doctype:
+            raise FileValidationError(
+                f"DOCX rejected: unsafe XML DOCTYPE/ENTITY declaration in {label}.",
+                status_code=400,
+            )
+    except etree.XMLSyntaxError as exc:
         raise FileValidationError(
             f"Malformed DOCX XML structure in {label}.", status_code=400
         ) from exc

@@ -425,7 +425,7 @@ def test_6_image_region_and_same_file_correlations(intel_env):
     same_file = rules["IMAGE_TEXT_SAME_FILE"][0]
     assert same_file["link_strength"] == "weak" and "cannot be determined" in same_file["what_cannot_be_concluded"]
     assert report["integrity"]["status"] == "verified"
-    assert any("different file types" in l["text"] for l in report["limitations"])
+    assert any("different file types" in limitation["text"] for limitation in report["limitations"])
 
 
 def test_7_knowledge_citations_provenance_and_empty_corpus(intel_env, monkeypatch):

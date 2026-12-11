@@ -7,6 +7,7 @@ import zipfile
 import docx
 from lxml import etree
 
+from app.services.file_processing.file_validator import FileValidationError, _validate_safe_xml
 from app.services.forensics.font_analyzer import analyze_docx_fonts
 from app.services.forensics.hidden_content_analyzer import analyze_docx_hidden_content
 from app.services.forensics.layout_analyzer import analyze_docx_layout
@@ -72,14 +73,10 @@ def _verify_in_memory_docx_package(archive: zipfile.ZipFile) -> list[str]:
         if part in names:
             present_inspected_parts.append(part)
             raw_xml = archive.read(part)
-            head_upper = raw_xml[:4096].upper()
-            if b"<!ENTITY" in head_upper or b"<!DOCTYPE" in head_upper:
-                raise CorruptedDocumentError(
-                    f"DOCX rejected: unsafe XML DOCTYPE/ENTITY declaration in {part}."
-                )
             try:
+                _validate_safe_xml(raw_xml, part)
                 etree.fromstring(raw_xml, parser=SAFE_XML_PARSER)
-            except etree.XMLSyntaxError as exc:
+            except (etree.XMLSyntaxError, FileValidationError) as exc:
                 raise CorruptedDocumentError(
                     f"Malformed XML inside DOCX part '{part}'."
                 ) from exc

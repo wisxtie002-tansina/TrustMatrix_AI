@@ -196,7 +196,7 @@ def execute_scan_ocr(
     )
     # Publish a complete run by atomically switching the scan pointer. Readers never
     # see staged/partial pages, and failed inserts cannot destroy the previous run.
-    previous_ids = [p["_id"] for p in db["ocr_results"].find({"scan_id": scan_id}, {"_id": True})]
+    previous_ids = [p["ocr_id"] for p in get_stored_ocr_pages(db, scan_id, scan)]
     with persist_run(
         db, scan_id=scan_id, run_id=ocr_run_id, collections=("ocr_results",),
         status_field="ocr_status", error_field="ocr_error", run_field="ocr_run_id",
@@ -212,7 +212,7 @@ def execute_scan_ocr(
     # Cleanup is post-commit and bounded to records observed before this run.
     if previous_ids:
         try:
-            db["ocr_results"].delete_many({"scan_id": scan_id, "_id": {"$in": previous_ids}})
+            db["ocr_results"].delete_many({"scan_id": scan_id, "ocr_id": {"$in": previous_ids}})
         except Exception as exc:
             logger.warning("Previous OCR cleanup unavailable (%s).", type(exc).__name__)
 

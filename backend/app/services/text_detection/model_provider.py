@@ -25,7 +25,7 @@ from app.services.text_detection.classifier import (
     predict_with_bundle,
 )
 from app.services.text_detection.model_registry import (
-    REGISTRY_FILENAME,
+    REGISTRY_FILENAME as REGISTRY_FILENAME,
     load_model_registry,
     resolve_confined_registry_path,
     validate_evaluation_metrics,

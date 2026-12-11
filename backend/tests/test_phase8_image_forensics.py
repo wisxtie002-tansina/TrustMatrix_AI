@@ -407,7 +407,6 @@ def test_8_png_workflow_corrupted_image_and_error_paths(
     assert client.get(f"/api/v1/scans/{missing_id}/image-forensics").status_code == 404
 
     # Corrupt stored JPEG bytes cleanly handled without crash and marks failed state
-    fdoc = get_database()["scan_files"].find_one({"scan_id": png_id})
     bad_scan_up = client.post(
         "/api/v1/scans/upload",
         files={"file": ("corrupt_target.jpg", _encode_image(_make_textured_base(80, 80), "JPEG"), JPEG_MIME)},
@@ -508,21 +507,25 @@ def _upload_jpeg_and_run_once(client, cleanup_scan_ids) -> tuple[str, str, str]:
 
 
 def _assert_failed_run_fully_rolled_back(
-    client, storage_dir, scan_id, good_run_id, expected_sha, artifacts_before, evidence_before, response
+    client, storage_dir, scan_id, good_run_id, expected_sha, artifacts_before, evidence_before, response,
+    expected_status=500,
 ) -> None:
     db = get_database()
     assert db.name == "trustmatrix"
 
-    # HTTP 500 with a safe message: no storage paths or internal exception text
-    assert response.status_code == 500
+    # Database outages remain HTTP 503; processing failures remain HTTP 500.
+    assert response.status_code == expected_status
     detail = response.json()["detail"]
-    assert "Partial results from this run were discarded" in detail
+    if expected_status == 503:
+        assert "Database service is temporarily unavailable" in detail
+    else:
+        assert "Partial results from this run were discarded" in detail
     assert str(storage_dir) not in detail and "forensics/" not in detail and "injected" not in detail
 
     # Scan is `failed`, never stuck in `processing`; latest successful run pointer preserved
     scan = db["scans"].find_one({"scan_id": scan_id})
     assert scan["image_forensics_status"] == "failed"
-    assert scan["image_forensics_error"] == detail
+    assert "Partial results from this run were discarded" in scan["image_forensics_error"]
     assert scan["image_forensics_latest_run_id"] == good_run_id
     assert scan["status"] == "queued"
 
@@ -621,6 +624,7 @@ def test_12_mongodb_persistence_failure_rolls_back_run(
     _assert_failed_run_fully_rolled_back(
         client, isolated_phase8_env, scan_id, good_run_id, expected_sha,
         artifacts_before, evidence_before, resp,
+        expected_status=503,
     )
 
     # Recovery: a subsequent run succeeds normally after the transient failure

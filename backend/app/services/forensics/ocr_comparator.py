@@ -5,11 +5,11 @@ import difflib
 import re
 import unicodedata
 
-from pymongo import ASCENDING
 from pymongo.database import Database
 import pymupdf
 
 from app.services.forensics.evidence_builder import build_evidence
+from app.services.ocr.ocr_service import get_stored_ocr_pages
 
 OCR_UNAVAILABLE_MESSAGE = "Comparison unavailable: OCR result not found."
 
@@ -70,11 +70,7 @@ def compare_pdf_native_with_stored_ocr(
     evidence: list[dict] = []
     per_page_comparison: dict[int, dict] = {}
 
-    stored_ocr_pages = list(
-        db["ocr_results"]
-        .find({"scan_id": scan_id}, {"_id": False})
-        .sort("page_number", ASCENDING)
-    )
+    stored_ocr_pages = get_stored_ocr_pages(db, scan_id)
 
     if not stored_ocr_pages:
         return (

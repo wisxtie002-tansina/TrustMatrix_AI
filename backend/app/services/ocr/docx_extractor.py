@@ -12,6 +12,7 @@ from docx.text.paragraph import Paragraph
 from PIL import Image
 
 from app.config import Settings, get_settings
+from app.services.ocr.engine_status import OCREngineUnavailableError
 from app.services.ocr.image_ocr import OCRInputError, run_ocr_on_pil_image
 from app.services.ocr.text_normalizer import (
     count_words,
@@ -129,7 +130,11 @@ def extract_docx_file(
                         f"Extracted from embedded DOCX image #{idx - 1} via Tesseract OCR.",
                     )
                     results.append(img_ocr)
+            except OCREngineUnavailableError:
+                raise
             except Exception:
-                continue
+                warnings.append(
+                    f"OCR failed for embedded DOCX image #{idx - 1}; its text is unavailable."
+                )
 
     return results
