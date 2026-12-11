@@ -1,42 +1,37 @@
-# TrustMatrix_AI
-AI-powered Digital Trust &amp; Fraud Intelligence Platform that detects scams, phishing, misinformation, and suspicious digital content using LLM, RAG, AI Agents, Multimodal AI, and Explainable AI.
 # TrustMatrix AI
 
-AI-Powered Digital Trust & Fraud Intelligence Platform
+TrustMatrix AI analyzes documents, text, images, barcodes, and QR codes and combines observable findings into explainable reports. Findings support human review; they do not prove fraud or authenticity.
 
-## Overview
-TrustMatrix AI is an intelligent platform designed to detect online scams, phishing attacks, fake news, and digital fraud using advanced AI technologies.
+## Stack
 
-## AI Technologies
-- Large Language Models (LLM)
-- Retrieval-Augmented Generation (RAG)
-- AI Agents
-- Multimodal AI
-- Explainable AI (XAI)
-- Semantic Search
+- Backend: Python, FastAPI, Pydantic, PyMongo.
+- Frontend: React, Vite, Tailwind CSS, Recharts.
+- Storage: MongoDB (`trustmatrix` only) and confined local files.
+- Analysis: Tesseract, OpenCV, Pillow, PyMuPDF, python-docx, pikepdf, pyHanko, scikit-learn.
 
-## Features
-- Scam & phishing detection
-- Website verification
-- QR code security analysis
-- Fake news detection
-- Image/document analysis
-- AI risk scoring
-- Explainable fraud reports
-- Bangla & English support
+## Implemented features
 
-## Tech Stack
-Frontend:
-React.js
+- PDF/DOCX extraction, printed Bangla/English OCR, and document forensics.
+- Text preprocessing, linguistic features, segments, explainable classification, and model integrity checks.
+- Image metadata, ELA, noise, copy-move, and resampling analysis.
+- Barcode and offline QR payload analysis.
+- Curated knowledge retrieval (lexical BM25), intelligence reports, and rule-based risk assessments.
+- Scan history, stored evidence, and unified dashboard.
 
-Backend:
-Node.js + Express.js
+The installed English text classifier is available. Bangla and mixed-language text features work, but their classifiers are untrained and withhold predictions. Pretrained image-forensics inference and handwriting OCR are unavailable by default. Current knowledge retrieval uses neither an LLM nor vector search.
 
-Database:
-MySQL
+## Implementation guides
 
-AI:
-LLM API + RAG + Vector Database
+- [Upload workflow](docs/UPLOAD_WORKFLOW.md)
+- [OCR workflow](docs/OCR_WORKFLOW.md)
+- [Document forensics](docs/DOCUMENT_FORENSICS.md)
+- [Text detection](docs/AI_TEXT_DETECTION.md)
+- [Model training and validation](docs/AI_MODEL_TRAINING_AND_VALIDATION.md)
+- [Knowledge retrieval](docs/KNOWLEDGE_BASE.md)
+- [Intelligence reports](docs/INTELLIGENCE_REPORT.md)
 
-## Project Status
-Under Development
+Backend tests use the configured database. Run them against a disposable local MongoDB instance named `trustmatrix` with temporary `STORAGE_DIR`, never a shared deployment.
+
+## Project status
+
+Under development; implemented phases are preserved through the unified dashboard. See the implementation guides for supported behavior and limitations.
