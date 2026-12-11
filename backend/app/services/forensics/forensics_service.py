@@ -10,6 +10,7 @@ from pymongo import ASCENDING, DESCENDING
 from pymongo.database import Database
 
 from app.config import Settings, get_settings
+from app.services.run_persistence import persist_run
 from app.services.file_processing import compute_sha256_bytes, resolve_safe_storage_path
 from app.services.forensics.docx_analyzer import analyze_docx_document
 from app.services.forensics.evidence_builder import (
@@ -270,60 +271,65 @@ def execute_document_forensics(
         p_copy["created_at"] = completed_at
         page_docs.append(p_copy)
 
-    # Persist into `evidence`, `page_analyses`, and `detection_results` WITHOUT deleting previous runs
-    if evidence_items:
-        db["evidence"].insert_many(evidence_items)
-        for ev in evidence_items:
-            ev.pop("_id", None)
+    with persist_run(
+        db, scan_id=scan_id, run_id=run_id,
+        collections=("evidence", "page_analyses", "detection_results"),
+        status_field="forensics_status", error_field="forensics_error",
+    ):
+        # Persist into `evidence`, `page_analyses`, and `detection_results` WITHOUT deleting previous runs
+        if evidence_items:
+            db["evidence"].insert_many(evidence_items)
+            for ev in evidence_items:
+                ev.pop("_id", None)
 
-    if page_docs:
-        db["page_analyses"].insert_many(page_docs)
-        for pd in page_docs:
-            pd.pop("_id", None)
+        if page_docs:
+            db["page_analyses"].insert_many(page_docs)
+            for pd in page_docs:
+                pd.pop("_id", None)
 
-    run_record = {
-        "run_id": run_id,
-        "scan_id": scan_id,
-        "module": FORENSICS_MODULE_NAME,
-        "file_sha256": verified_sha256,
-        "original_file_unchanged": compute_sha256_bytes(safe_path.read_bytes()) == verified_sha256,
-        "document_type": analyzed["document_type"],
-        "page_count": analyzed["page_count"],
-        "analysis_version": FORENSICS_ANALYSIS_VERSION,
-        "forensics_status": "completed",
-        "overall_interpretation": eval_result["overall_interpretation"],
-        "anomaly_score": eval_result["anomaly_score"],
-        "anomaly_score_label": eval_result["anomaly_score_label"],
-        "severity_counts": eval_result["severity_counts"],
-        "category_counts": eval_result["category_counts"],
-        "contributing_factors": eval_result["contributing_factors"],
-        "reliability_notice": eval_result["reliability_notice"],
-        "evidence_count": len(evidence_items),
-        "metadata_summary": analyzed["metadata_summary"],
-        "font_summary": analyzed["font_summary"],
-        "layout_summary": analyzed["layout_summary"],
-        "hidden_content_summary": analyzed["hidden_content_summary"],
-        "revision_summary": analyzed["revision_summary"],
-        "signature_summary": analyzed["signature_summary"],
-        "ocr_comparison_summary": analyzed["ocr_comparison_summary"],
-        "warnings": warnings,
-        "errors": [],
-        "processing_time_ms": elapsed_ms,
-        "started_at": started_at,
-        "completed_at": completed_at,
-        "created_at": completed_at,
-    }
-    db["detection_results"].insert_one(run_record)
-    run_record.pop("_id", None)
+        run_record = {
+            "run_id": run_id,
+            "scan_id": scan_id,
+            "module": FORENSICS_MODULE_NAME,
+            "file_sha256": verified_sha256,
+            "original_file_unchanged": compute_sha256_bytes(safe_path.read_bytes()) == verified_sha256,
+            "document_type": analyzed["document_type"],
+            "page_count": analyzed["page_count"],
+            "analysis_version": FORENSICS_ANALYSIS_VERSION,
+            "forensics_status": "completed",
+            "overall_interpretation": eval_result["overall_interpretation"],
+            "anomaly_score": eval_result["anomaly_score"],
+            "anomaly_score_label": eval_result["anomaly_score_label"],
+            "severity_counts": eval_result["severity_counts"],
+            "category_counts": eval_result["category_counts"],
+            "contributing_factors": eval_result["contributing_factors"],
+            "reliability_notice": eval_result["reliability_notice"],
+            "evidence_count": len(evidence_items),
+            "metadata_summary": analyzed["metadata_summary"],
+            "font_summary": analyzed["font_summary"],
+            "layout_summary": analyzed["layout_summary"],
+            "hidden_content_summary": analyzed["hidden_content_summary"],
+            "revision_summary": analyzed["revision_summary"],
+            "signature_summary": analyzed["signature_summary"],
+            "ocr_comparison_summary": analyzed["ocr_comparison_summary"],
+            "warnings": warnings,
+            "errors": [],
+            "processing_time_ms": elapsed_ms,
+            "started_at": started_at,
+            "completed_at": completed_at,
+            "created_at": completed_at,
+        }
+        db["detection_results"].insert_one(run_record)
+        run_record.pop("_id", None)
 
-    _mark_scan_forensics_state(
-        db,
-        scan_id,
-        forensics_status="completed",
-        run_id=run_id,
-        forensics_error=None,
-        completed=True,
-    )
+        _mark_scan_forensics_state(
+            db,
+            scan_id,
+            forensics_status="completed",
+            run_id=run_id,
+            forensics_error=None,
+            completed=True,
+        )
 
     previous_runs = _list_historical_runs(db, scan_id)
     return _assemble_forensics_response(

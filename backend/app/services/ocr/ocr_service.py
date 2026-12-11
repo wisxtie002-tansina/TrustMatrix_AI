@@ -1,6 +1,7 @@
 """Central OCR & native text extraction orchestrator persisted to MongoDB `ocr_results`."""
 
 from datetime import datetime, timezone
+import logging
 from pathlib import Path
 import uuid
 
@@ -8,6 +9,7 @@ from pymongo import ASCENDING
 from pymongo.database import Database
 
 from app.config import Settings, get_settings
+from app.services.run_persistence import persist_run
 from app.services.file_processing import resolve_safe_storage_path
 from app.services.ocr.docx_extractor import extract_docx_file
 from app.services.ocr.engine_status import OCREngineUnavailableError, get_ocr_engine_health
@@ -18,6 +20,7 @@ from app.services.ocr.tesseract_provider import resolve_tesseract_language
 
 OCR_PROJECTION = {"_id": False}
 SUPPORTED_OCR_EXTENSIONS = frozenset({".pdf", ".docx", ".jpg", ".jpeg", ".png"})
+logger = logging.getLogger(__name__)
 
 
 class ScanNotFoundForOCRError(LookupError):
@@ -34,6 +37,7 @@ def _mark_scan_ocr_state(
     ocr_status: str,
     ocr_error: str | None = None,
     completed: bool = False,
+    run_id: str | None = None,
 ) -> None:
     """Update OCR status fields on `scans` without changing overall AI `status`."""
     now = datetime.now(timezone.utc)
@@ -44,6 +48,8 @@ def _mark_scan_ocr_state(
     }
     if completed:
         update_fields["ocr_completed_at"] = now
+    if run_id is not None:
+        update_fields["ocr_latest_run_id"] = run_id
 
     db["scans"].update_one({"scan_id": scan_id}, {"$set": update_fields})
 
@@ -160,6 +166,7 @@ def execute_scan_ocr(
             "ocr_id": str(uuid.uuid4()),
             "scan_id": scan_id,
             "ocr_run_id": ocr_run_id,
+            "ocr_pending": True,
             "page_number": page_data["page_number"],
             "extraction_method": page_data["extraction_method"],
             "engine": page_data["engine"],
@@ -182,21 +189,32 @@ def execute_scan_ocr(
         }
         docs_to_insert.append(doc_record)
 
-    # Replace previous OCR run for this scan_id to prevent duplicate page records on retry
-    db["ocr_results"].delete_many({"scan_id": scan_id})
-    if docs_to_insert:
-        db["ocr_results"].insert_many(docs_to_insert)
-        for item in docs_to_insert:
-            item.pop("_id", None)
-
     final_status = (
         "completed"
         if non_empty_pages == len(docs_to_insert) or len(docs_to_insert) == 1
         else ("partial" if non_empty_pages > 0 else "completed")
     )
-    _mark_scan_ocr_state(
-        db, scan_id, ocr_status=final_status, ocr_error=None, completed=True
-    )
+    # Publish a complete run by atomically switching the scan pointer. Readers never
+    # see staged/partial pages, and failed inserts cannot destroy the previous run.
+    previous_ids = [p["_id"] for p in db["ocr_results"].find({"scan_id": scan_id}, {"_id": True})]
+    with persist_run(
+        db, scan_id=scan_id, run_id=ocr_run_id, collections=("ocr_results",),
+        status_field="ocr_status", error_field="ocr_error", run_field="ocr_run_id",
+    ):
+        if docs_to_insert:
+            db["ocr_results"].insert_many(docs_to_insert)
+            for item in docs_to_insert:
+                item.pop("_id", None)
+        _mark_scan_ocr_state(
+            db, scan_id, ocr_status=final_status, ocr_error=None, completed=True,
+            run_id=ocr_run_id,
+        )
+    # Cleanup is post-commit and bounded to records observed before this run.
+    if previous_ids:
+        try:
+            db["ocr_results"].delete_many({"scan_id": scan_id, "_id": {"$in": previous_ids}})
+        except Exception as exc:
+            logger.warning("Previous OCR cleanup unavailable (%s).", type(exc).__name__)
 
     return build_scan_ocr_summary(
         scan_id=scan_id,
@@ -207,17 +225,25 @@ def execute_scan_ocr(
     )
 
 
+def get_stored_ocr_pages(db: Database, scan_id: str, scan: dict | None = None) -> list[dict]:
+    """Read only the published run, with support for pre-pointer legacy records."""
+    if scan is None:
+        scan = db["scans"].find_one({"scan_id": scan_id}, OCR_PROJECTION) or {}
+    query = {"scan_id": scan_id}
+    if scan.get("ocr_latest_run_id"):
+        query["ocr_run_id"] = scan["ocr_latest_run_id"]
+    else:
+        query["ocr_pending"] = {"$ne": True}
+    return list(db["ocr_results"].find(query, OCR_PROJECTION).sort("page_number", ASCENDING))
+
+
 def get_scan_ocr_results(db: Database, scan_id: str) -> dict:
     """Retrieve stored page-wise OCR results and scan OCR status from MongoDB."""
     scan = db["scans"].find_one({"scan_id": scan_id}, {"_id": False})
     if scan is None:
         raise ScanNotFoundForOCRError(f"Scan '{scan_id}' not found.")
 
-    pages = list(
-        db["ocr_results"]
-        .find({"scan_id": scan_id}, OCR_PROJECTION)
-        .sort("page_number", ASCENDING)
-    )
+    pages = get_stored_ocr_pages(db, scan_id, scan)
     ocr_status = scan.get("ocr_status") or ("completed" if pages else "not_started")
     return build_scan_ocr_summary(
         scan_id=scan_id,
